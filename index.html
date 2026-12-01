@@ -1,489 +1,422 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<title>KKU-KEPT Mobile Prep</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>KKU-KEPT ชุดฝึกเตรียมสอบ</title>
 <style>
-:root{
-  --bg:#f5f3ff; --surface:#ffffff; --ink:#1e1b3a; --muted:#6b6785; --line:#e7e4f5;
-  --brand:#6d28d9; --brand-2:#0ea5e9; --brand-soft:#ede9fe;
-  --ok:#15803d; --ok-soft:#dcfce7; --bad:#b91c1c; --bad-soft:#fee2e2;
-  --warn-soft:#fef3c7;
-  --shadow:0 10px 30px -14px rgba(76,29,149,.28);
-  --grad:linear-gradient(135deg,#6d28d9 0%,#2563eb 55%,#0ea5e9 100%);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;color:var(--ink);min-height:100vh;
-  background:radial-gradient(1100px 560px at 8% -12%,#e9d5ff66,transparent 60%),radial-gradient(900px 480px at 112% 8%,#bae6fd77,transparent 60%),var(--bg)}
-a{color:#0369a1;font-weight:600;text-decoration:none}
-a:hover{text-decoration:underline}
-button{font:inherit;cursor:pointer}
-.wrap{max-width:920px;margin:0 auto;padding:16px 16px 130px}
-
-/* hero */
-.hero{position:relative;overflow:hidden;color:#fff;background:var(--grad);border-radius:28px;padding:26px 22px 22px;box-shadow:0 18px 40px -18px rgba(37,99,235,.6)}
-.hero::after{content:"";position:absolute;right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
-.eyebrow{display:inline-block;font-size:.85rem;font-weight:700;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:999px}
-.hero h1{position:relative;margin:12px 0 6px;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;font-weight:800}
-.hero p{position:relative;margin:0;opacity:.95;max-width:62ch}
-.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.stat{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);border-radius:16px;padding:10px 6px;text-align:center}
-.stat b{display:block;font-size:1.4rem;line-height:1.1}
-.stat span{font-size:.82rem;opacity:.92}
-
-/* sticky top */
-.topnav{position:sticky;top:0;z-index:20;margin:14px -16px 0;padding:10px 16px 12px;background:rgba(245,243,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.progress{height:8px;background:#e4e1f3;border-radius:999px;overflow:hidden}
-.progress>i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .35s ease}
-.progress-meta{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;color:var(--muted);margin-top:6px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 0;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:.95rem}
-.tabs a:hover{text-decoration:none;border-color:#c4b5fd}
-
-/* sections */
-section{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:130px}
-section>h2{margin:0 0 4px;font-size:1.4rem;font-weight:800}
-.sub{margin:0 0 14px;color:var(--muted);font-size:.95rem}
-.callout{display:flex;gap:12px;align-items:flex-start;background:var(--warn-soft);border-radius:16px;padding:14px;color:#78350f;margin:0}
-.callout .ic{font-size:1.35rem;line-height:1.2}
-.callout b{color:#451a03}
-.note-small{font-size:.9rem;color:var(--muted);margin:12px 0 0}
-.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:700;transition:transform .08s ease,background .15s}
-.btn:hover{background:#faf8ff}
-.btn:active{transform:scale(.97)}
-.btn.primary{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 18px -8px rgba(37,99,235,.6)}
-.btn.primary:hover{filter:brightness(1.05)}
-.btn.danger{background:#fff1f2;color:#9f1239;border-color:#fecdd3}
-.btn.ghost{background:#faf8ff}
-:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
-
-/* plan */
-.plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.day{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;color:var(--ink);transition:background .15s,border-color .15s}
-.day:hover{border-color:#c4b5fd}
-.day .box{flex:0 0 24px;height:24px;margin-top:2px;border-radius:8px;border:2px solid #c4b5fd;display:grid;place-items:center;font-size:.85rem;color:transparent;font-weight:900}
-.day .info{display:block}
-.day .dn{display:block;font-size:.78rem;font-weight:800;color:var(--brand);letter-spacing:.04em;text-transform:uppercase}
-.day .ttl{display:block;font-weight:800;line-height:1.3}
-.day .det{display:block;font-size:.9rem;color:var(--muted);line-height:1.45}
-.day.done{background:var(--ok-soft);border-color:#86efac}
-.day.done .box{background:var(--ok);border-color:var(--ok);color:#fff}
-.day.done .ttl{color:#166534;text-decoration:line-through;text-decoration-thickness:2px}
-.plan-sum{font-weight:800;color:var(--brand)}
-
-/* resources */
-.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.res{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff}
-.res h3{margin:0;font-size:1.02rem;line-height:1.35}
-.res p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
-.res .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
-.badge{font-size:.76rem;font-weight:800;padding:3px 10px;border-radius:999px}
-.badge.free{background:var(--ok-soft);color:var(--ok)}
-.badge.official{background:#e0f2fe;color:#075985}
-
-/* test */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin:4px 0 6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem}
-.chip small{color:var(--muted);font-weight:700;margin-left:6px}
-.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-.chip.on small{color:#ddd6fe}
-.part-head{display:flex;align-items:baseline;gap:10px;margin:24px 0 4px;flex-wrap:wrap;border-bottom:2px solid var(--brand-soft);padding-bottom:6px}
-.part-head h3{margin:0;font-size:1.12rem;color:var(--brand)}
-.part-head span{color:var(--muted);font-size:.92rem}
-.passage{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid var(--brand-2);border-radius:14px;padding:14px 16px;margin:12px 0 4px}
-.passage-title{font-weight:800;margin-bottom:4px;color:#0c4a6e}
-.passage p{margin:0;color:#334155}
-.qcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;transition:border-color .2s}
-.qcard.is-ok{border-color:#86efac}
-.qcard.is-bad{border-color:#fca5a5}
-.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
-.qid{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:30px;padding:0 10px;border-radius:10px;background:var(--brand-soft);color:#4c1d95;font-weight:900}
-.parttag{font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#eef2ff;color:#3730a3}
-.prompt{font-weight:600;font-size:1.02rem;margin:8px 0 12px;line-height:1.65}
-.opts{display:grid;gap:8px}
-.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);transition:background .12s,border-color .12s,transform .08s}
-.opt:hover{border-color:#c4b5fd;background:#fcfbff}
-.opt:active{transform:scale(.99)}
-.opt .L{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.9rem;background:#f1f5f9;color:#475569}
-.opt.selected{border-color:var(--brand);background:var(--brand-soft)}
-.opt.selected .L{background:var(--brand);color:#fff}
-.opt.correct{border-color:#22c55e;background:var(--ok-soft)}
-.opt.correct .L{background:var(--ok);color:#fff}
-.opt.wrong{border-color:#f87171;background:var(--bad-soft)}
-.opt.wrong .L{background:var(--bad);color:#fff}
-.explain{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;font-size:.97rem}
-.explain.show{display:block}
-.verdict{font-weight:800}
-.verdict.ok{color:var(--ok)}
-.verdict.bad{color:var(--bad)}
-.verdict.none{color:var(--muted)}
-.why{margin-top:4px;color:#334155}
-.empty{color:var(--muted);text-align:center;padding:18px 0;margin:0}
-
-/* results */
-.result-hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:#faf8ff;border:1px solid var(--line);border-radius:18px;padding:16px}
-.ring{--p:0;width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p) * 1%),#e4e1f3 0);display:grid;place-items:center;flex:0 0 auto}
-.ring>div{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring b{font-size:2rem;line-height:1}
-.ring small{color:var(--muted);font-weight:700}
-.level{font-size:1.1rem;font-weight:800;margin:0 0 6px}
-.meta{color:var(--muted);margin:0}
-.meta b{color:var(--ink)}
-.scorebox{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
-.scoreitem{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
-.scoreitem .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.scoreitem .name{font-weight:800}
-.scoreitem .num{font-weight:900;font-size:1.2rem;color:var(--brand)}
-.scoreitem .mini{height:8px;background:#ece9f8;border-radius:999px;overflow:hidden;margin:8px 0}
-.scoreitem .mini i{display:block;height:100%;background:var(--grad);border-radius:999px}
-.scoreitem small{color:var(--muted);line-height:1.45;display:block}
-.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;font-size:.86rem;text-align:center}
-.scale div{padding:8px 4px;border-radius:12px;background:#f8fafc;color:#334155}
-.scale b{display:block}
-.scale .s1{background:var(--ok-soft)}
-.scale .s2{background:#e0f2fe}
-.scale .s3{background:var(--warn-soft)}
-.scale .s4{background:var(--bad-soft)}
-
-/* bottom bar & toast */
-.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -8px 24px -14px rgba(76,29,149,.35)}
-.bottombar .btn{padding:12px 6px;font-size:.95rem;text-align:center}
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-weight:700;transition:.25s;pointer-events:none;z-index:40;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media (max-width:640px){
-  body{font-size:16px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  section{padding:16px;border-radius:20px}
-  .result-hero{grid-template-columns:1fr;justify-items:center;text-align:center}
-  .scale{grid-template-columns:repeat(2,1fr)}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{
-  .topnav,.bottombar,.btnrow,.chips,.btn,.toast{display:none!important}
-  body{background:#fff}
-  section,.qcard{box-shadow:none;break-inside:avoid}
-  .explain{display:block!important}
-}
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1b2430; --muted:#5c6775; --brand:#6d28d9;
+    --brand2:#0284c7; --ok:#15803d; --bad:#b91c1c; --soft:#ede9fe; --line:#e5e7eb;
+    --warn:#d97706; --okbg:#f0fdf4; --badbg:#fef2f2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",sans-serif;background:linear-gradient(180deg,#faf8f3,#eef6ff);color:var(--ink);line-height:1.55}
+  a{color:#075985;text-decoration:none;font-weight:650}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:900px;margin:auto;padding:14px 14px 104px}
+  header.hero{border-radius:24px;padding:22px 18px;margin:10px 0 14px;background:linear-gradient(135deg,#6d28d9,#0284c7);color:#fff;box-shadow:0 12px 30px rgba(44,33,122,.22)}
+  .hero h1{margin:0;font-size:clamp(1.4rem,5vw,2.2rem);line-height:1.15}
+  .hero p{margin:.6rem 0 0;opacity:.95}
+  .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:7px 10px;border-radius:999px;font-size:.84rem}
+  .sticky{position:sticky;top:0;z-index:20;margin:-2px -14px 14px;padding:9px 14px;background:rgba(246,244,239,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08)}
+  .meter{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+  .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:.25s}
+  .status{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+  .status b{color:var(--ink)}
+  .navgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+  .navgrid a,.btn{border:0;background:#fff;color:#111827;border-radius:16px;padding:11px 10px;text-align:center;font-weight:750;box-shadow:0 3px 10px rgba(15,23,42,.06);border:1px solid var(--line)}
+  .btn{cursor:pointer;font-size:1rem}
+  .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0}
+  .btn.danger{background:#fee2e2;color:#991b1b}
+  .btn.ghost{background:#f8fafc}
+  .btn.on{background:#dcfce7;color:#14532d;border-color:#86efac}
+  section{background:rgba(255,255,255,.82);border:1px solid rgba(229,231,235,.9);border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 8px 22px rgba(15,23,42,.05)}
+  h2{margin:.1rem 0 .7rem;font-size:1.3rem}
+  h3{margin:1.1rem 0 .55rem;color:#4c1d95}
+  .note{background:#fffbeb;border-left:5px solid var(--warn);border-radius:14px;padding:12px;color:#593d03}
+  .summary{background:#eef2ff;border-left:5px solid var(--brand);border-radius:14px;padding:14px;color:#312e81}
+  .summary b{color:#1e1b4b}
+  .summary ul{margin:.5rem 0 0;padding-left:1.1rem}
+  .cards{display:grid;gap:10px}
+  .day{display:grid;grid-template-columns:54px 72px 1fr;gap:8px;align-items:start;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff}
+  .day .num{font-weight:850;color:var(--brand)}
+  .day .date{font-weight:750;color:#075985}
+  .day strong{display:block}
+  .resource{padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff}
+  .tag{display:inline-block;font-size:.75rem;background:var(--soft);color:#4c1d95;padding:3px 8px;border-radius:999px;margin-left:6px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .segrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .seglabel{font-size:.85rem;color:var(--muted);font-weight:700}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:#fff;padding:8px 12px;cursor:pointer;font-weight:750;color:#475569}
+  .seg button.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+  .timer{font-variant-numeric:tabular-nums;font-weight:900;font-size:1.05rem;color:#0f172a;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 12px}
+  .qcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+  .qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .qid{font-weight:900;color:#111827}
+  .parttag{font-size:.72rem;padding:4px 9px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:800}
+  .listenbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px;align-items:center}
+  .listenbtn{border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:9px 13px;cursor:pointer;font-weight:750}
+  .listenbtn:hover{background:#eef2ff}
+  .listenbtn.play{background:linear-gradient(135deg,#6d28d9,#0284c7);color:#fff;border:0}
+  .audiohint{font-size:.78rem;color:var(--muted)}
+  .scriptbox{background:#f1f5f9;border:1px dashed #94a3b8;padding:12px;border-radius:14px;margin:8px 0;color:#334155;white-space:pre-wrap}
+  .prompt{white-space:pre-wrap;font-weight:650;margin:10px 0}
+  .passage{background:#f8fafc;border:1px dashed #cbd5e1;padding:12px;border-radius:14px;margin:10px 0;color:#334155}
+  .passage b{color:#111827}
+  label.option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #e5e7eb;border-radius:14px;margin:8px 0;background:#fff;cursor:pointer;transition:.12s}
+  label.option:active{transform:scale(.99)}
+  input[type=radio]{width:20px;height:20px;accent-color:var(--brand);margin-top:2px;flex:0 0 auto}
+  .letter{font-weight:900;color:#475569;min-width:20px}
+  .checked.correct{border-color:#86efac;background:var(--okbg)}
+  .checked.wrong{border-color:#fecaca;background:var(--badbg)}
+  .explain{display:none;margin-top:10px;padding:11px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0}
+  .explain.show{display:block}
+  .explain .ok{color:var(--ok);font-weight:900}
+  .explain .bad{color:var(--bad);font-weight:900}
+  .scorebox{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+  .scoreitem{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:12px}
+  .scoreitem strong{font-size:1.3rem;display:block;color:#111827}
+  .scoreitem small{color:var(--muted)}
+  .bottomBar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid #e5e7eb;padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px}
+  .bottomBar .btn{padding:11px 6px;font-size:.92rem}
+  .small{font-size:.86rem;color:var(--muted)}
+  .hidden{display:none!important}
+  @media (max-width:520px){
+    .wrap{padding-left:10px;padding-right:10px}
+    .navgrid{grid-template-columns:repeat(2,1fr)}
+    .day{grid-template-columns:42px 60px 1fr;font-size:.92rem}
+    .scorebox{grid-template-columns:1fr}
+    section{padding:13px;border-radius:18px}
+    .qcard{padding:12px;border-radius:17px}
+  }
+  @media print{.sticky,.bottomBar,.navgrid,.btn,.toolbar,.listenbar{display:none!important} body{background:#fff} section,.qcard{box-shadow:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <span class="eyebrow">KKU-KEPT Mobile Prep</span>
-    <h1>ติวสอบ KEPT-X ทุกวันบนมือถือ</h1>
-    <p>ตารางติว 26 วัน และ Diagnostic Test 100 ข้อ พร้อมเฉลยและเหตุผลทุกข้อ คำตอบถูกบันทึกอัตโนมัติในเครื่องนี้</p>
-    <div class="stats">
-      <div class="stat"><b>100</b><span>ข้อสอบจำลอง</span></div>
-      <div class="stat"><b>5</b><span>ส่วนของข้อสอบ</span></div>
-      <div class="stat"><b>26</b><span>วันติว</span></div>
-      <div class="stat"><b>3 ชม.</b><span>จับเวลาเต็มชุด</span></div>
+    <h1>KKU-KEPT ชุดฝึกเตรียมสอบ</h1>
+    <p>สำหรับบุคลากร มหาวิทยาลัยขอนแก่น — ฝึกทำข้อสอบ จดจำแนวข้อสอบ และซ่อมจุดอ่อนก่อนสอบจริง</p>
+    <div class="pillrow">
+      <span class="pill">🔊 Listening เล่นเสียง + ฟังซ้ำ</span>
+      <span class="pill">🙈 ซ่อนบทสนทนาก่อนฟัง</span>
+      <span class="pill">🔀 สุ่มลำดับข้อ</span>
+      <span class="pill">⏱ จับเวลา</span>
+      <span class="pill">💾 บันทึกอัตโนมัติ</span>
     </div>
   </header>
 
-  <div class="topnav">
-    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
-    <div class="progress-meta"><span id="progressText">ตอบแล้ว 0/100</span><span id="scoreMini">ยังไม่ได้ตรวจคะแนน</span></div>
-    <nav class="tabs">
-      <a href="#plan">📅 ตารางติว</a>
-      <a href="#resources">🔗 แหล่งเรียนฟรี</a>
-      <a href="#test">📝 ทำข้อสอบ</a>
-      <a href="#result">📊 ผลคะแนน</a>
-    </nav>
+  <div class="sticky">
+    <div class="meter"><div class="bar" id="progressBar"></div></div>
+    <div class="status">
+      <span id="progressText">ตอบแล้ว 0/100</span>
+      <span><span id="timerMini">⏱ 00:00</span> · <span id="scoreMini">ยังไม่ได้ตรวจคะแนน</span></span>
+    </div>
   </div>
 
-  <section>
-    <h2>วิธีใช้ให้คะแนนขึ้นจริง</h2>
-    <div class="callout"><span class="ic">💡</span><div><b>อย่าดูคลิปเฉย ๆ</b> — ทำข้อสอบก่อน ตรวจข้อผิด แล้วค่อยเลือกคลิปหรือบทเรียนไปซ่อมจุดอ่อน เช่น Grammar, Reading หรือ Listening</div></div>
-    <p class="note-small">หมายเหตุ: ชุดนี้เป็นข้อสอบจำลองเพื่อฝึกทักษะ ไม่ผูกกับวันสอบใดวันหนึ่ง และไม่ใช่ข้อสอบจริงหรือข้อสอบหลุดของ มข.</p>
-  </section>
+  <nav class="navgrid">
+    <a href="#how">📘 วิธีใช้</a>
+    <a href="#test">📝 ทำข้อสอบ</a>
+    <a href="#result">📊 คะแนน</a>
+    <a href="#resources">🔗 แหล่งฟรี</a>
+  </nav>
 
-  <section id="plan">
-    <h2>📅 ตารางติว 26 วัน</h2>
-    <p class="sub">แตะการ์ดเพื่อทำเครื่องหมายว่าทำเสร็จแล้ว · <span class="plan-sum" id="planSum"></span></p>
-    <div class="plan-grid" id="planList"></div>
-  </section>
-
-  <section id="resources">
-    <h2>🔗 Website / YouTube ฟรีสำหรับเตรียมสอบ</h2>
-    <p class="sub">แหล่งทางการใช้เช็กปฏิทินและกติกา ส่วนแหล่งฟรีใช้ฝึกทักษะแต่ละส่วน</p>
-    <div class="res-grid" id="resourceList"></div>
+  <section id="how">
+    <h2>📘 สรุปสำหรับผู้ใช้ (Executive Summary)</h2>
+    <div class="summary">
+      <b>ชุดนี้คืออะไร:</b> ข้อสอบจำลอง KEPT 100 ข้อ 5 Part (Listening, Vocabulary, Structure/Grammar, Conversation, Reading) พร้อมเฉลย เหตุผล และคำแนะนำซ่อมจุดอ่อนรายPart
+      <ul>
+        <li><b>โหมดฝึก</b> — เฉลยทันทีหลังเลือกคำตอบ เหมาะกับการเรียนรู้แนวข้อสอบ</li>
+        <li><b>โหมดสอบ</b> — ซ่อนเฉลยจนกว่าจะกด “ตรวจคะแนน” เหมาะกับการจำลองสอบจริง จับเวลา 3 ชั่วโมง</li>
+        <li><b>Listening</b> — กด 🔊 ฟังโจทย์ (เสียงอ่านในเครื่อง) ฟังซ้ำได้ ปรับความเร็วได้ และบทสนทนาจะถูกซ่อนไว้จนกว่าจะกดดู</li>
+        <li><b>🔀 สุ่มลำดับข้อ</b> — ช่วยฝึกความเข้าใจจริง ไม่ใช่การจำตำแหน่งคำตอบ</li>
+      </ul>
+    </div>
+    <div class="note" style="margin-top:12px"><b>เคล็ดลับให้คะแนนขึ้นจริง:</b> อย่าดูเฉลยเฉย ๆ — ทำข้อสอบก่อน ดูข้อที่ผิด แล้วเลือกคลิป/บทเรียนจากแหล่งฟรีด้านล่างไปซ่อมเฉพาะจุด เช่น Grammar, Reading หรือ Listening</div>
+    <p class="small" style="margin-top:10px">หมายเหตุ: เป็นข้อสอบจำลองเพื่อฝึกทักษะ ไม่ใช่ข้อสอบจริงหรือข้อสอบหลุดของ มข. และไม่ผูกกับวันสอบใดวันหนึ่ง เสียงอ่าน Listening ใช้ระบบอ่านออกเสียงของเบราว์เซอร์ (แนะนำ Google Chrome / Microsoft Edge บนคอมพิวเตอร์ หรือ Safari/Chrome บนมือถือ)</p>
   </section>
 
   <section id="test">
-    <h2>📝 Diagnostic Test 100 ข้อ</h2>
-    <p class="sub">แนะนำให้จับเวลา 3 ชั่วโมง ถ้าทำบนมือถือ แบ่งทำเป็น Part ได้ ระบบจะจำคำตอบไว้ในเครื่องนี้</p>
-    <div class="btnrow">
-      <button class="btn primary" onclick="gradeTest()">ตรวจคะแนน</button>
-      <button class="btn ghost" onclick="goUnanswered()">ไปข้อที่ยังไม่ตอบ</button>
-      <button class="btn ghost" id="toggleExplBtn" onclick="toggleAllExplanations()">แสดงเฉลย</button>
-      <button class="btn danger" onclick="resetAll()">รีเซ็ต</button>
+    <h2>📝 ข้อสอบจำลอง 100 ข้อ</h2>
+
+    <div class="segrow">
+      <span class="seglabel">โหมด:</span>
+      <div class="seg" id="modeSeg">
+        <button data-mode="practice">โหมดฝึก (เฉลยทันที)</button>
+        <button data-mode="exam">โหมดสอบ (ซ่อนเฉลย)</button>
+      </div>
     </div>
-    <div class="chips" id="filterChips" aria-label="กรองตาม Part"></div>
+
+    <div class="segrow">
+      <span class="seglabel">ความเร็วเสียง Listening:</span>
+      <div class="seg" id="rateSeg">
+        <button data-rate="0.7">🐢 ช้า</button>
+        <button data-rate="0.85">🚶 ปกติ</button>
+        <button data-rate="1">🏃 เร็ว</button>
+      </div>
+    </div>
+
+    <div class="segrow">
+      <span class="seglabel">จับเวลา:</span>
+      <span class="timer" id="timerBig">00:00</span>
+      <button class="btn ghost" id="timerToggle" onclick="toggleTimer()">▶ เริ่มจับเวลา</button>
+      <button class="btn ghost" onclick="resetTimer()">↺ รีเซ็ตเวลา</button>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn primary" onclick="gradeTest()">ตรวจคะแนน</button>
+      <button class="btn" id="shuffleBtn" onclick="toggleShuffle()">🔀 สุ่มลำดับข้อ</button>
+      <button class="btn ghost" onclick="reshuffle()">🎲 สุ่มใหม่</button>
+      <button class="btn ghost" onclick="goUnanswered()">➡ ไปข้อที่ยังไม่ตอบ</button>
+      <button class="btn ghost" onclick="toggleAllExplanations()">👁 แสดง/ซ่อนเฉลยทั้งหมด</button>
+      <button class="btn danger" onclick="resetAll()">🗑 รีเซ็ต</button>
+    </div>
+
     <div id="questionList"></div>
   </section>
 
   <section id="result">
     <h2>📊 ผลคะแนน</h2>
-    <div id="resultBox"><p class="empty">กด “ตรวจคะแนน” หลังทำข้อสอบเสร็จ</p></div>
-    <p class="note-small">เกณฑ์แปลผล (คะแนนเต็ม 100)</p>
-    <div class="scale">
-      <div class="s1"><b>80–100</b>พร้อมดีมาก</div>
-      <div class="s2"><b>65–79</b>มีโอกาสดี ซ่อมจุดอ่อน</div>
-      <div class="s3"><b>50–64</b>ยังเสี่ยง</div>
-      <div class="s4"><b>0–49</b>ปูพื้นฐานเร่งด่วน</div>
-    </div>
+    <div id="resultBox" class="note">กด “ตรวจคะแนน” หลังทำข้อสอบเสร็จ</div>
+    <div class="scorebox" id="partScores"></div>
+    <p class="small">เกณฑ์แปลผล: 80–100 พร้อมดีมาก | 65–79 มีโอกาสดีแต่ต้องซ่อมจุดอ่อน | 50–64 ยังเสี่ยง | ต่ำกว่า 50 ต้องปูพื้นฐานเร่งด่วน</p>
+  </section>
+
+  <section id="plan">
+    <h2>📅 ตารางติว 26 วัน</h2>
+    <div class="cards" id="planList"></div>
+  </section>
+
+  <section id="resources">
+    <h2>🔗 เว็บไซต์ / YouTube ฟรีสำหรับเตรียมสอบ</h2>
+    <div class="cards" id="resourceList"></div>
   </section>
 </div>
 
-<nav class="bottombar">
+<div class="bottomBar">
   <button class="btn primary" onclick="gradeTest()">ตรวจคะแนน</button>
   <button class="btn" onclick="goUnanswered()">ยังไม่ตอบ</button>
   <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">ขึ้นบน</button>
-</nav>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
 
 <script>
-const studyPlan = [[1, "Day 1", "วัดพื้นฐาน", "ทำ Diagnostic Test 100 ข้อ จับเวลา 3 ชั่วโมง"], [2, "Day 2", "วิเคราะห์จุดอ่อน", "ตรวจคะแนน แยกข้อผิดเป็น Listening / Vocab / Grammar / Conversation / Reading"], [3, "Day 3", "Grammar core 1", "Tense, subject-verb agreement, article"], [4, "Day 4", "Vocabulary 1", "ศัพท์ B1–B2: health, education, work, daily life 50 คำ"], [5, "Day 5", "Listening 1", "ฟัง BBC 6 Minute English 2 ตอน + จด keyword"], [6, "Day 6", "Reading 1", "ฝึก skimming/scanning 3 passages"], [7, "Day 7", "Structure 1", "Clause, relative pronoun, conjunction"], [8, "Day 8", "Conversation 1", "ฝึกประโยคตอบรับ/ปฏิเสธ/ขอโทษ/ขอความช่วยเหลือ"], [9, "Day 9", "Vocabulary 2", "Prefix/suffix/root word + synonym/antonym"], [10, "Day 10", "Listening 2", "ฝึกฟังตัวเลข เวลา สถานที่ เหตุผล และ intention"], [11, "Day 11", "Grammar core 2", "Gerund/infinitive, modal verbs, passive voice"], [12, "Day 12", "Reading 2", "Main idea / inference / reference words"], [13, "Day 13", "Mini test 1", "ทำข้อสอบจำลอง 50 ข้อ จับเวลา 90 นาที"], [14, "Day 14", "Review 1", "แก้ข้อผิดจาก Mini test 1"], [15, "Day 15", "Structure 2", "Error identification 50 ข้อ"], [16, "Day 16", "Listening 3", "ฟัง Cambridge/BBC/Oxford 30–45 นาที"], [17, "Day 17", "Reading 3", "Passage ยาว 4 เรื่อง จับเวลา"], [18, "Day 18", "Vocabulary 3", "Collocation: make/do/take/have, academic words"], [19, "Day 19", "Mini test 2", "ทำข้อสอบจำลอง 75 ข้อ จับเวลา 2 ชั่วโมง"], [20, "Day 20", "Review 2", "ทำ error log: ข้อผิดซ้ำ 20 จุด"], [21, "Day 21", "Full mock 1", "ทำ mock 100 ข้อ 3 ชั่วโมง"], [22, "Day 22", "ซ่อมเฉพาะจุด", "Grammar/Vocab/Reading ตามคะแนนต่ำสุด"], [23, "Day 23", "Full mock 2", "ทำ mock 100 ข้อ 3 ชั่วโมง"], [24, "Day 24", "Final review", "ทวน error log + ศัพท์ผิดซ้ำ + grammar pattern"], [25, "Day 25", "เบาแต่คม", "อ่านเฉพาะ short note ห้ามอัดเนื้อหาใหม่หนัก"], [26, "Day 26", "วันสอบ", "ไปก่อนเวลา เตรียมบัตร ดินสอ 2B ยางลบ กบเหลา"]];
-const resources = [{"title": "KKU KEPT-X official page", "type": "ทางการ", "use": "เช็กปฏิทิน สมัครสอบ รายชื่อผู้เข้าสอบ และคู่มือ", "url": "https://kept.kku.ac.th/web/pages/start"}, {"title": "คู่มือ KEPT-X", "type": "ทางการ", "use": "เช็กกติกาวันสอบ สิ่งที่นำเข้าห้องสอบ และการรายงานตัว", "url": "https://kept.kku.ac.th/web/assets/doc/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%AA%E0%B8%AD%E0%B8%9A-KEPT-X-%E0%B8%A7%E0%B8%A1%E0%B8%A7.%E0%B8%A1%E0%B8%82.-2025.pdf"}, {"title": "British Council LearnEnglish", "type": "ฟรี", "use": "Grammar / Vocabulary / Reading ระดับ B1–B2", "url": "https://learnenglish.britishcouncil.org/free-resources"}, {"title": "BBC Learning English", "type": "ฟรี", "use": "Listening, grammar, vocabulary โดยเฉพาะ 6 Minute English", "url": "https://www.bbclearningenglish.org/"}, {"title": "Cambridge B1 Preliminary Preparation", "type": "ฟรี", "use": "Sample test และ answer key สำหรับฝึกจับเวลา", "url": "https://www.cambridgeenglish.org/vn/exams-and-tests/preliminary/preparation/"}, {"title": "Cambridge B2 First Preparation", "type": "ฟรี", "use": "Reading & Use of English ระดับยากขึ้น", "url": "https://www.cambridgeenglish.org/exams-and-tests/first/preparation/"}, {"title": "Oxford Online English", "type": "ฟรี", "use": "YouTube/website สำหรับ Listening, Grammar, Speaking", "url": "https://www.oxfordonlineenglish.com/"}, {"title": "engVid", "type": "ฟรี", "use": "คลิป Grammar / Vocabulary / Pronunciation หลายหัวข้อ", "url": "https://www.engvid.com/english-resources/"}, {"title": "Learn English with Cambridge YouTube", "type": "ฟรี", "use": "คลิปเตรียมสอบและภาษาอังกฤษทั่วไป", "url": "https://www.youtube.com/@learnenglishwithcambridge"}, {"title": "BBC Learning English YouTube", "type": "ฟรี", "use": "ฟังภาษาอังกฤษสั้น ๆ ทุกวัน", "url": "https://www.youtube.com/@bbclearningenglish"}];
-const questions = [{"id": 1, "part": "Listening", "prompt": "“The workshop will begin at 9:30 instead of 9:00 because the projector is not working.”\nWhy is the workshop delayed?", "options": ["The speaker is late", "The projector has a problem", "The room is too small", "The participants are absent"], "answer": "B", "explanation": "projector is not working = เครื่องฉายมีปัญหา", "passage": null}, {"id": 2, "part": "Listening", "prompt": "“Please submit your registration form by Friday. Late forms will not be accepted.”\nWhat must listeners do?", "options": ["Pay the fee on Friday", "Attend a meeting on Friday", "Submit the form by Friday", "Cancel their registration"], "answer": "C", "explanation": "submit by Friday = ส่งภายในวันศุกร์", "passage": null}, {"id": 3, "part": "Listening", "prompt": "“The cafeteria on the first floor is closed today, but drinks are available near the main entrance.”\nWhere can people buy drinks?", "options": ["On the first floor", "Near the main entrance", "In the cafeteria", "At the library"], "answer": "B", "explanation": "drinks are available near the main entrance", "passage": null}, {"id": 4, "part": "Listening", "prompt": "“Due to heavy rain, the outdoor activity has been moved to Room 205.”\nWhy was the activity moved?", "options": ["The room was reserved", "The weather was bad", "The activity was cancelled", "The class was full"], "answer": "B", "explanation": "due to heavy rain = เพราะฝนตกหนัก", "passage": null}, {"id": 5, "part": "Listening", "prompt": "“Students who need a certificate should contact the language center after the results are announced.”\nWhen should students contact the center?", "options": ["Before registration", "During the exam", "After results are announced", "On the exam day"], "answer": "C", "explanation": "after results are announced", "passage": null}, {"id": 6, "part": "Listening", "prompt": "“The library will close one hour earlier than usual because of staff training.”\nWhat is happening at the library?", "options": ["It will open late", "It will close early", "It will move to another building", "It will cancel staff training"], "answer": "B", "explanation": "close one hour earlier = ปิดเร็วขึ้น", "passage": null}, {"id": 7, "part": "Listening", "prompt": "“The bus to the city center leaves every thirty minutes from Gate 3.”\nHow often does the bus leave?", "options": ["Every 10 minutes", "Every 15 minutes", "Every 30 minutes", "Every hour"], "answer": "C", "explanation": "every thirty minutes", "passage": null}, {"id": 8, "part": "Listening", "prompt": "“Please keep your mobile phone in silent mode during the presentation.”\nWhat are listeners asked to do?", "options": ["Turn off the projector", "Speak more quietly", "Put phones on silent mode", "Leave the room"], "answer": "C", "explanation": "keep mobile phone in silent mode", "passage": null}, {"id": 9, "part": "Listening", "prompt": "“The application deadline has been extended from Monday to Wednesday.”\nWhat changed?", "options": ["The fee", "The deadline", "The location", "The interview time"], "answer": "B", "explanation": "deadline extended", "passage": null}, {"id": 10, "part": "Listening", "prompt": "“Because of construction, visitors must use the side entrance this week.”\nWhich entrance should visitors use?", "options": ["The main entrance", "The back gate", "The side entrance", "The emergency exit"], "answer": "C", "explanation": "use the side entrance", "passage": null}, {"id": 11, "part": "Listening", "prompt": "Woman: “Did you finish the report?”\nMan: “Almost. I just need to check the references.”\nWhat does the man still need to do?", "options": ["Print the report", "Check the references", "Write the conclusion", "Submit the report"], "answer": "B", "explanation": "need to check the references", "passage": null}, {"id": 12, "part": "Listening", "prompt": "Man: “Would you like coffee or tea?”\nWoman: “Tea, please. I’ve already had two cups of coffee today.”\nWhat does the woman choose?", "options": ["Coffee", "Tea", "Juice", "Water"], "answer": "B", "explanation": "Tea, please", "passage": null}, {"id": 13, "part": "Listening", "prompt": "Woman: “The meeting starts at two, right?”\nMan: “Actually, it was changed to three.”\nWhen will the meeting start?", "options": ["1:00", "2:00", "3:00", "4:00"], "answer": "C", "explanation": "changed to three", "passage": null}, {"id": 14, "part": "Listening", "prompt": "Man: “How was the lecture?”\nWoman: “Useful, but a little too fast for me.”\nWhat does the woman think?", "options": ["The lecture was useless", "The lecture was too slow", "The lecture was useful but fast", "The lecture was cancelled"], "answer": "C", "explanation": "useful but fast", "passage": null}, {"id": 15, "part": "Listening", "prompt": "Woman: “Can you help me carry these books?”\nMan: “Sure. Where do you want them?”\nWhat will the man do?", "options": ["Buy books", "Carry books", "Read books", "Return books"], "answer": "B", "explanation": "help me carry these books", "passage": null}, {"id": 16, "part": "Listening", "prompt": "Man: “I forgot my student ID.”\nWoman: “You should talk to the staff at the entrance.”\nWhat should the man do?", "options": ["Go home", "Call his teacher", "Talk to the staff", "Take another exam"], "answer": "C", "explanation": "talk to the staff", "passage": null}, {"id": 17, "part": "Listening", "prompt": "Woman: “This room is too cold.”\nMan: “I’ll ask someone to adjust the air conditioner.”\nWhat will the man do?", "options": ["Open a window", "Adjust the lights", "Ask about the air conditioner", "Leave the room"], "answer": "C", "explanation": "ask someone to adjust the air conditioner", "passage": null}, {"id": 18, "part": "Listening", "prompt": "Man: “Are you taking the bus?”\nWoman: “No, my sister is picking me up.”\nHow will the woman go?", "options": ["By bus", "By taxi", "With her sister", "On foot"], "answer": "C", "explanation": "sister is picking me up", "passage": null}, {"id": 19, "part": "Listening", "prompt": "Woman: “I can’t find my seat number.”\nMan: “It’s on the list near the door.”\nWhere is the list?", "options": ["Near the door", "On the desk", "In the hallway", "At the office"], "answer": "A", "explanation": "list near the door", "passage": null}, {"id": 20, "part": "Listening", "prompt": "Man: “Do you want to join the study group tonight?”\nWoman: “I’d love to, but I have a night shift.”\nWhy can’t the woman join?", "options": ["She is sick", "She has to work", "She forgot", "She dislikes studying"], "answer": "B", "explanation": "night shift = ต้องทำงาน", "passage": null}, {"id": 21, "part": "Listening", "prompt": "“Good morning. This is a reminder that all participants must bring a valid ID card and arrive at least thirty minutes before the test starts.”\nWhat must participants bring?", "options": ["A notebook", "A valid ID card", "A calculator", "A textbook"], "answer": "B", "explanation": "bring a valid ID card", "passage": null}, {"id": 22, "part": "Listening", "prompt": "Same announcement: Why should participants arrive early?", "options": ["To choose their seats", "To register and prepare before the test", "To meet friends", "To buy stationery"], "answer": "B", "explanation": "arrive 30 minutes before = ลงทะเบียน/เตรียมตัว", "passage": null}, {"id": 23, "part": "Listening", "prompt": "“A new English club will meet every Wednesday afternoon. Members will practise speaking, vocabulary, and short presentations.”\nHow often will the club meet?", "options": ["Every day", "Every Wednesday afternoon", "Every Friday morning", "Once a month"], "answer": "B", "explanation": "every Wednesday afternoon", "passage": null}, {"id": 24, "part": "Listening", "prompt": "Same announcement: What activity is included?", "options": ["Cooking", "Dancing", "Short presentations", "Drawing"], "answer": "C", "explanation": "short presentations", "passage": null}, {"id": 25, "part": "Listening", "prompt": "“The train has been delayed for fifteen minutes because of technical problems. Passengers are advised to wait on Platform 2.”\nHow long is the delay?", "options": ["5 minutes", "10 minutes", "15 minutes", "30 minutes"], "answer": "C", "explanation": "delayed for fifteen minutes", "passage": null}, {"id": 26, "part": "Listening", "prompt": "Same announcement: Where should passengers wait?", "options": ["Platform 1", "Platform 2", "Ticket office", "Waiting room"], "answer": "B", "explanation": "wait on Platform 2", "passage": null}, {"id": 27, "part": "Listening", "prompt": "“Many students fail to improve their English because they study passively. Watching videos is useful, but learners must also review vocabulary and practise answering questions.”\nWhat is the main idea?", "options": ["Videos are useless", "Students should study actively", "Vocabulary is not important", "English is easy"], "answer": "B", "explanation": "study actively ไม่ใช่ดูคลิปเฉย ๆ", "passage": null}, {"id": 28, "part": "Listening", "prompt": "Same talk: What should learners do after watching videos?", "options": ["Sleep immediately", "Review vocabulary and practise questions", "Stop studying grammar", "Watch movies only"], "answer": "B", "explanation": "review vocabulary and practise questions", "passage": null}, {"id": 29, "part": "Listening", "prompt": "“The hospital will introduce a new online appointment system next month. Patients can choose a date, receive confirmation, and change their appointment if necessary.”\nWhat will the new system allow patients to do?", "options": ["Choose and change appointments", "Buy medicine online", "Talk to nurses at night", "Receive surgery at home"], "answer": "A", "explanation": "choose date and change appointment", "passage": null}, {"id": 30, "part": "Listening", "prompt": "Same announcement: When will the system start?", "options": ["Today", "Tomorrow", "Next week", "Next month"], "answer": "D", "explanation": "next month", "passage": null}, {"id": 31, "part": "Vocabulary", "prompt": "The nurse gave the patient clear **instructions** before discharge.\nThe word “instructions” is closest in meaning to:", "options": ["complaints", "directions", "results", "problems"], "answer": "B", "explanation": "instructions = directions = คำแนะนำ/คำสั่ง", "passage": null}, {"id": 32, "part": "Vocabulary", "prompt": "The hospital has **implemented** a new safety policy.", "options": ["ignored", "delayed", "introduced", "refused"], "answer": "C", "explanation": "implement = introduce / put into practice", "passage": null}, {"id": 33, "part": "Vocabulary", "prompt": "The manager asked staff to **complete** the form by noon.", "options": ["finish", "lose", "explain", "copy"], "answer": "A", "explanation": "complete = finish", "passage": null}, {"id": 34, "part": "Vocabulary", "prompt": "The medicine should be kept in a **cool** place.", "options": ["noisy", "warm", "cold or not hot", "crowded"], "answer": "C", "explanation": "cool = ไม่ร้อน/ค่อนข้างเย็น", "passage": null}, {"id": 35, "part": "Vocabulary", "prompt": "The results were **accurate** because the data were checked twice.", "options": ["correct", "late", "simple", "private"], "answer": "A", "explanation": "accurate = correct", "passage": null}, {"id": 36, "part": "Vocabulary", "prompt": "Students should **review** their mistakes before taking another test.", "options": ["forget", "examine again", "create", "avoid"], "answer": "B", "explanation": "review = examine again", "passage": null}, {"id": 37, "part": "Vocabulary", "prompt": "The speaker gave a **brief** explanation.", "options": ["very long", "short", "confusing", "expensive"], "answer": "B", "explanation": "brief = short", "passage": null}, {"id": 38, "part": "Vocabulary", "prompt": "The clinic is **located** near the main road.", "options": ["found", "built", "placed", "opened"], "answer": "C", "explanation": "located = situated / placed", "passage": null}, {"id": 39, "part": "Vocabulary", "prompt": "The patient’s condition was **stable** overnight.", "options": ["not changing dangerously", "getting worse quickly", "very painful", "unknown"], "answer": "A", "explanation": "stable = คงที่ ไม่แย่ลง", "passage": null}, {"id": 40, "part": "Vocabulary", "prompt": "The teacher asked for an **additional** example.", "options": ["extra", "final", "wrong", "basic"], "answer": "A", "explanation": "additional = extra", "passage": null}, {"id": 41, "part": "Vocabulary", "prompt": "The new system will **reduce** waiting time.", "options": ["increase", "shorten", "measure", "explain"], "answer": "B", "explanation": "reduce = decrease / shorten", "passage": null}, {"id": 42, "part": "Vocabulary", "prompt": "The team worked together to **solve** the problem.", "options": ["create", "understand", "fix", "avoid"], "answer": "C", "explanation": "solve = fix / find an answer", "passage": null}, {"id": 43, "part": "Structure / Grammar", "prompt": "She usually ______ to work by bus.", "options": ["go", "goes", "going", "gone"], "answer": "B", "explanation": "She + verb เติม s/es", "passage": null}, {"id": 44, "part": "Structure / Grammar", "prompt": "The report ______ yesterday.", "options": ["submit", "submitted", "was submitted", "has submitting"], "answer": "C", "explanation": "passive voice: was submitted", "passage": null}, {"id": 45, "part": "Structure / Grammar", "prompt": "If I ______ more time, I would review the lesson again.", "options": ["have", "had", "will have", "having"], "answer": "B", "explanation": "second conditional: if + past simple", "passage": null}, {"id": 46, "part": "Structure / Grammar", "prompt": "The students ______ in the classroom now.", "options": ["study", "studied", "are studying", "studies"], "answer": "C", "explanation": "now = present continuous", "passage": null}, {"id": 47, "part": "Structure / Grammar", "prompt": "This is the book ______ I borrowed from the library.", "options": ["who", "whom", "which", "where"], "answer": "C", "explanation": "book = thing ใช้ which", "passage": null}, {"id": 48, "part": "Structure / Grammar", "prompt": "He is interested ______ learning English.", "options": ["on", "in", "at", "for"], "answer": "B", "explanation": "interested in", "passage": null}, {"id": 49, "part": "Structure / Grammar", "prompt": "Neither the teacher nor the students ______ ready.", "options": ["is", "are", "was", "be"], "answer": "B", "explanation": "nor ใกล้ students = plural → are", "passage": null}, {"id": 50, "part": "Structure / Grammar", "prompt": "The exam was difficult; ______, most students passed.", "options": ["however", "because", "although", "unless"], "answer": "A", "explanation": "however = อย่างไรก็ตาม", "passage": null}, {"id": 51, "part": "Structure / Grammar", "prompt": "I have lived in Khon Kaen ______ 2010.", "options": ["for", "since", "during", "from"], "answer": "B", "explanation": "since + จุดเริ่มต้นของเวลา", "passage": null}, {"id": 52, "part": "Structure / Grammar", "prompt": "She speaks English ______ than her brother.", "options": ["fluent", "more fluent", "more fluently", "fluently"], "answer": "C", "explanation": "speak ต้องใช้ adverb: fluently", "passage": null}, {"id": 53, "part": "Structure / Grammar", "prompt": "The doctor advised him ______ smoking.", "options": ["stop", "to stop", "stopping", "stopped"], "answer": "B", "explanation": "advise someone to do something", "passage": null}, {"id": 54, "part": "Structure / Grammar", "prompt": "By the time we arrived, the meeting ______.", "options": ["starts", "started", "had started", "will start"], "answer": "C", "explanation": "เหตุการณ์เกิดก่อนอดีตอีกเหตุการณ์ = past perfect", "passage": null}, {"id": 55, "part": "Structure / Grammar", "prompt": "You ______ bring your ID card on the test day.", "options": ["must", "may not", "would", "used to"], "answer": "A", "explanation": "must = ต้อง", "passage": null}, {"id": 56, "part": "Structure / Grammar", "prompt": "The information ______ useful for new students.", "options": ["are", "is", "were", "be"], "answer": "B", "explanation": "information เป็น uncountable noun ใช้ is", "passage": null}, {"id": 57, "part": "Structure / Grammar", "prompt": "I don’t know ______ she left early.", "options": ["what", "where", "why", "which"], "answer": "C", "explanation": "left early เพราะอะไร = why", "passage": null}, {"id": 58, "part": "Structure / Grammar", "prompt": "The room is not large enough ______ 100 people.", "options": ["hold", "holding", "to hold", "held"], "answer": "C", "explanation": "enough to do something", "passage": null}, {"id": 59, "part": "Structure / Grammar", "prompt": "She has already ______ her homework.", "options": ["finish", "finished", "finishing", "finishes"], "answer": "B", "explanation": "present perfect: has + V3", "passage": null}, {"id": 60, "part": "Structure / Grammar", "prompt": "The man ______ car was stolen called the police.", "options": ["who", "whose", "which", "whom"], "answer": "B", "explanation": "whose แสดงความเป็นเจ้าของ", "passage": null}, {"id": 61, "part": "Structure / Grammar", "prompt": "Please speak slowly ______ everyone can understand you.", "options": ["so that", "because of", "unless", "although"], "answer": "A", "explanation": "so that = เพื่อให้", "passage": null}, {"id": 62, "part": "Structure / Grammar", "prompt": "There are ______ books on the table.", "options": ["much", "many", "a little", "any"], "answer": "B", "explanation": "books นับได้พหูพจน์ ใช้ many", "passage": null}, {"id": 63, "part": "Structure / Grammar", "prompt": "I look forward to ______ from you soon.", "options": ["hear", "heard", "hearing", "have heard"], "answer": "C", "explanation": "look forward to + V-ing", "passage": null}, {"id": 64, "part": "Conversation", "prompt": "A: “Thank you for your help.”\nB: “______”", "options": ["Never mind.", "You’re welcome.", "I’m sorry.", "That’s too bad."], "answer": "B", "explanation": "ตอบรับคำขอบคุณ", "passage": null}, {"id": 65, "part": "Conversation", "prompt": "A: “I’m sorry I’m late.”\nB: “______”", "options": ["That’s all right.", "Congratulations.", "Good luck.", "You are welcome."], "answer": "A", "explanation": "ตอบรับคำขอโทษ", "passage": null}, {"id": 66, "part": "Conversation", "prompt": "A: “Could you tell me where the library is?”\nB: “______”", "options": ["I don’t read books.", "It’s next to the cafeteria.", "Yes, I like it.", "No, I couldn’t."], "answer": "B", "explanation": "ถามสถานที่ ต้องบอกตำแหน่ง", "passage": null}, {"id": 67, "part": "Conversation", "prompt": "A: “Would you like to join us for lunch?”\nB: “______”", "options": ["Yes, I’d love to.", "It is delicious.", "I eat rice.", "I am a nurse."], "answer": "A", "explanation": "ตอบรับคำชวน", "passage": null}, {"id": 68, "part": "Conversation", "prompt": "A: “How was your exam?”\nB: “______”", "options": ["It starts at nine.", "It was quite difficult.", "It is in Room 204.", "I have two pencils."], "answer": "B", "explanation": "ถามผลสอบ/ความรู้สึกต่อสอบ", "passage": null}, {"id": 69, "part": "Conversation", "prompt": "A: “May I borrow your pen?”\nB: “______”", "options": ["Sure, here you are.", "Yes, I am.", "No, it doesn’t.", "I’m fine."], "answer": "A", "explanation": "ขอขอยืมของ", "passage": null}, {"id": 70, "part": "Conversation", "prompt": "A: “I have a headache.”\nB: “______”", "options": ["That sounds great.", "You should take a rest.", "Congratulations.", "I’m glad to hear that."], "answer": "B", "explanation": "ให้คำแนะนำเมื่อปวดหัว", "passage": null}, {"id": 71, "part": "Conversation", "prompt": "A: “What does this word mean?”\nB: “______”", "options": ["It means ‘to improve’.", "I mean tomorrow.", "It is on the table.", "Yes, it is."], "answer": "A", "explanation": "ถามความหมายคำศัพท์", "passage": null}, {"id": 72, "part": "Conversation", "prompt": "A: “Could you speak more slowly, please?”\nB: “______”", "options": ["Of course.", "I don’t know the answer.", "It’s very fast.", "I can read."], "answer": "A", "explanation": "ตอบรับคำขออย่างสุภาพ", "passage": null}, {"id": 73, "part": "Conversation", "prompt": "A: “I passed the English test!”\nB: “______”", "options": ["I’m sorry.", "Congratulations!", "That’s impossible.", "Please wait."], "answer": "B", "explanation": "แสดงความยินดี", "passage": null}, {"id": 74, "part": "Conversation", "prompt": "A: “Can I sit here?”\nB: “______”", "options": ["Yes, the weather is nice.", "Sure, go ahead.", "I’m going home.", "It costs 50 baht."], "answer": "B", "explanation": "อนุญาตให้นั่ง", "passage": null}, {"id": 75, "part": "Conversation", "prompt": "A: “I missed the bus.”\nB: “______”", "options": ["That’s too bad.", "You’re welcome.", "Nice to meet you.", "Yes, I can."], "answer": "A", "explanation": "แสดงความเห็นใจ", "passage": null}, {"id": 76, "part": "Reading", "prompt": "What is the main idea of the passage?", "options": ["Students should study all day.", "Focused study is more effective than long distracted study.", "Messages help students learn.", "Breaks are harmful."], "answer": "B", "explanation": "main idea คือเรียนแบบมีสมาธิดีกว่านั่งนานแต่เสียสมาธิ", "passage": {"title": "Time Management", "text": "Many students believe that studying longer always leads to better results. However, research habits matter more than the number of hours alone. A student who studies for two focused hours may learn more than another student who sits with a book for five hours while checking messages every few minutes. Good time management includes setting clear goals, taking short breaks, and reviewing mistakes after practice tests."}}, {"id": 77, "part": "Reading", "prompt": "According to the passage, what should students review?", "options": ["Their mistakes", "Their phones", "Their friends’ answers", "Their schedules only"], "answer": "A", "explanation": "passage บอกให้ review mistakes", "passage": {"title": "Time Management", "text": "Many students believe that studying longer always leads to better results. However, research habits matter more than the number of hours alone. A student who studies for two focused hours may learn more than another student who sits with a book for five hours while checking messages every few minutes. Good time management includes setting clear goals, taking short breaks, and reviewing mistakes after practice tests."}}, {"id": 78, "part": "Reading", "prompt": "The word “distracted” is closest in meaning to:", "options": ["focused", "interrupted", "prepared", "successful"], "answer": "B", "explanation": "distracted = interrupted / เสียสมาธิ", "passage": {"title": "Time Management", "text": "Many students believe that studying longer always leads to better results. However, research habits matter more than the number of hours alone. A student who studies for two focused hours may learn more than another student who sits with a book for five hours while checking messages every few minutes. Good time management includes setting clear goals, taking short breaks, and reviewing mistakes after practice tests."}}, {"id": 79, "part": "Reading", "prompt": "Which is an example of good time management?", "options": ["Studying without goals", "Checking messages often", "Taking short breaks", "Reading without practice"], "answer": "C", "explanation": "short breaks เป็นส่วนหนึ่งของ good time management", "passage": {"title": "Time Management", "text": "Many students believe that studying longer always leads to better results. However, research habits matter more than the number of hours alone. A student who studies for two focused hours may learn more than another student who sits with a book for five hours while checking messages every few minutes. Good time management includes setting clear goals, taking short breaks, and reviewing mistakes after practice tests."}}, {"id": 80, "part": "Reading", "prompt": "What can be inferred from the passage?", "options": ["Quality of study matters.", "Five hours is always best.", "Students should never rest.", "Practice tests are useless."], "answer": "A", "explanation": "อนุมานได้ว่าคุณภาพการเรียนสำคัญ", "passage": {"title": "Time Management", "text": "Many students believe that studying longer always leads to better results. However, research habits matter more than the number of hours alone. A student who studies for two focused hours may learn more than another student who sits with a book for five hours while checking messages every few minutes. Good time management includes setting clear goals, taking short breaks, and reviewing mistakes after practice tests."}}, {"id": 81, "part": "Reading", "prompt": "What is the passage mainly about?", "options": ["The importance of sleep", "The history of exams", "The best food for students", "The danger of exercise"], "answer": "A", "explanation": "passage พูดเรื่องความสำคัญของการนอน", "passage": {"title": "Healthy Sleep", "text": "Sleep is essential for memory, mood, and physical health. Adults generally need enough regular sleep to function well during the day. Lack of sleep can reduce concentration and make people more likely to make mistakes. For students preparing for an exam, sleeping well before the test may be as important as reviewing lessons. Studying all night may feel productive, but it often leads to poor performance the next day."}}, {"id": 82, "part": "Reading", "prompt": "Lack of sleep can reduce:", "options": ["concentration", "sunlight", "transportation", "temperature"], "answer": "A", "explanation": "lack of sleep reduces concentration", "passage": {"title": "Healthy Sleep", "text": "Sleep is essential for memory, mood, and physical health. Adults generally need enough regular sleep to function well during the day. Lack of sleep can reduce concentration and make people more likely to make mistakes. For students preparing for an exam, sleeping well before the test may be as important as reviewing lessons. Studying all night may feel productive, but it often leads to poor performance the next day."}}, {"id": 83, "part": "Reading", "prompt": "According to the passage, studying all night may lead to:", "options": ["better memory", "poor performance", "stronger muscles", "more free time"], "answer": "B", "explanation": "studying all night → poor performance", "passage": {"title": "Healthy Sleep", "text": "Sleep is essential for memory, mood, and physical health. Adults generally need enough regular sleep to function well during the day. Lack of sleep can reduce concentration and make people more likely to make mistakes. For students preparing for an exam, sleeping well before the test may be as important as reviewing lessons. Studying all night may feel productive, but it often leads to poor performance the next day."}}, {"id": 84, "part": "Reading", "prompt": "The word “essential” is closest in meaning to:", "options": ["unnecessary", "expensive", "necessary", "dangerous"], "answer": "C", "explanation": "essential = necessary", "passage": {"title": "Healthy Sleep", "text": "Sleep is essential for memory, mood, and physical health. Adults generally need enough regular sleep to function well during the day. Lack of sleep can reduce concentration and make people more likely to make mistakes. For students preparing for an exam, sleeping well before the test may be as important as reviewing lessons. Studying all night may feel productive, but it often leads to poor performance the next day."}}, {"id": 85, "part": "Reading", "prompt": "What does the passage suggest before an exam?", "options": ["Avoid all sleep", "Sleep well", "Eat only snacks", "Stop reviewing forever"], "answer": "B", "explanation": "ควรนอนให้ดี", "passage": {"title": "Healthy Sleep", "text": "Sleep is essential for memory, mood, and physical health. Adults generally need enough regular sleep to function well during the day. Lack of sleep can reduce concentration and make people more likely to make mistakes. For students preparing for an exam, sleeping well before the test may be as important as reviewing lessons. Studying all night may feel productive, but it often leads to poor performance the next day."}}, {"id": 86, "part": "Reading", "prompt": "What is one advantage of online learning?", "options": ["It removes all exams", "Learners can study at their own pace", "It requires no effort", "It is always free"], "answer": "B", "explanation": "study at their own pace", "passage": {"title": "Online Learning", "text": "Online learning has become common in many countries. It allows learners to study at their own pace and review lessons whenever they need. However, it also requires discipline. Without a regular schedule, learners may postpone their lessons and forget important content. Successful online learners often set weekly goals, take notes, and test themselves regularly."}}, {"id": 87, "part": "Reading", "prompt": "What problem may occur without a regular schedule?", "options": ["Learners may postpone lessons", "Learners may become teachers", "Learners may finish too early", "Learners may lose internet forever"], "answer": "A", "explanation": "ไม่มี schedule → postpone lessons", "passage": {"title": "Online Learning", "text": "Online learning has become common in many countries. It allows learners to study at their own pace and review lessons whenever they need. However, it also requires discipline. Without a regular schedule, learners may postpone their lessons and forget important content. Successful online learners often set weekly goals, take notes, and test themselves regularly."}}, {"id": 88, "part": "Reading", "prompt": "The word “discipline” means:", "options": ["the ability to control oneself", "a type of food", "a school building", "a computer program"], "answer": "A", "explanation": "discipline = ควบคุมตัวเองได้", "passage": {"title": "Online Learning", "text": "Online learning has become common in many countries. It allows learners to study at their own pace and review lessons whenever they need. However, it also requires discipline. Without a regular schedule, learners may postpone their lessons and forget important content. Successful online learners often set weekly goals, take notes, and test themselves regularly."}}, {"id": 89, "part": "Reading", "prompt": "Successful online learners often:", "options": ["avoid notes", "set weekly goals", "study only once a month", "never test themselves"], "answer": "B", "explanation": "set weekly goals", "passage": {"title": "Online Learning", "text": "Online learning has become common in many countries. It allows learners to study at their own pace and review lessons whenever they need. However, it also requires discipline. Without a regular schedule, learners may postpone their lessons and forget important content. Successful online learners often set weekly goals, take notes, and test themselves regularly."}}, {"id": 90, "part": "Reading", "prompt": "What is the best title?", "options": ["How to Sleep Better", "The Benefits and Challenges of Online Learning", "Why Schools Should Close", "Traveling Abroad"], "answer": "B", "explanation": "ครอบคลุมทั้งข้อดีและความท้าทาย", "passage": {"title": "Online Learning", "text": "Online learning has become common in many countries. It allows learners to study at their own pace and review lessons whenever they need. However, it also requires discipline. Without a regular schedule, learners may postpone their lessons and forget important content. Successful online learners often set weekly goals, take notes, and test themselves regularly."}}, {"id": 91, "part": "Reading", "prompt": "What is one benefit of public transportation?", "options": ["It increases traffic", "It can reduce pollution", "It makes fuel more expensive", "It closes roads"], "answer": "B", "explanation": "reduce air pollution", "passage": {"title": "Public Transportation", "text": "Public transportation can reduce traffic and air pollution in large cities. When more people use buses, trains, or shared transport, fewer private cars are needed on the road. This can save fuel and reduce travel costs. However, public transportation must be reliable, clean, and safe. If buses are late or trains are too crowded, people may return to using their own cars."}}, {"id": 92, "part": "Reading", "prompt": "Why might people return to private cars?", "options": ["Public transport is reliable", "Buses are late or trains are crowded", "Tickets are free", "Roads disappear"], "answer": "B", "explanation": "buses late / trains crowded", "passage": {"title": "Public Transportation", "text": "Public transportation can reduce traffic and air pollution in large cities. When more people use buses, trains, or shared transport, fewer private cars are needed on the road. This can save fuel and reduce travel costs. However, public transportation must be reliable, clean, and safe. If buses are late or trains are too crowded, people may return to using their own cars."}}, {"id": 93, "part": "Reading", "prompt": "The word “reliable” means:", "options": ["can be trusted", "very dirty", "extremely slow", "impossible to use"], "answer": "A", "explanation": "reliable = เชื่อถือได้", "passage": {"title": "Public Transportation", "text": "Public transportation can reduce traffic and air pollution in large cities. When more people use buses, trains, or shared transport, fewer private cars are needed on the road. This can save fuel and reduce travel costs. However, public transportation must be reliable, clean, and safe. If buses are late or trains are too crowded, people may return to using their own cars."}}, {"id": 94, "part": "Reading", "prompt": "According to the passage, fewer private cars can:", "options": ["increase pollution", "save fuel", "stop all travel", "reduce safety"], "answer": "B", "explanation": "fewer cars can save fuel", "passage": {"title": "Public Transportation", "text": "Public transportation can reduce traffic and air pollution in large cities. When more people use buses, trains, or shared transport, fewer private cars are needed on the road. This can save fuel and reduce travel costs. However, public transportation must be reliable, clean, and safe. If buses are late or trains are too crowded, people may return to using their own cars."}}, {"id": 95, "part": "Reading", "prompt": "What does the passage imply?", "options": ["Public transportation quality matters.", "Everyone loves buses.", "Cars should never be used.", "Cities do not need transport."], "answer": "A", "explanation": "คุณภาพขนส่งสาธารณะมีผลต่อการใช้", "passage": {"title": "Public Transportation", "text": "Public transportation can reduce traffic and air pollution in large cities. When more people use buses, trains, or shared transport, fewer private cars are needed on the road. This can save fuel and reduce travel costs. However, public transportation must be reliable, clean, and safe. If buses are late or trains are too crowded, people may return to using their own cars."}}, {"id": 96, "part": "Reading", "prompt": "What is the main idea?", "options": ["Vocabulary learning requires context and review.", "Word lists are always enough.", "Flashcards are useless.", "Sentences should be avoided."], "answer": "A", "explanation": "ต้องเรียนจากบริบทและทบทวน", "passage": {"title": "Learning Vocabulary", "text": "Learning vocabulary is not only about memorizing word lists. Learners need to see words in context, use them in sentences, and review them many times. For example, the word “reduce” may be easier to remember when it appears in a sentence such as “Exercise can reduce stress.” Flashcards can help, but they work best when learners include example sentences and review difficult words more often."}}, {"id": 97, "part": "Reading", "prompt": "What example is given for the word “reduce”?", "options": ["Reduce traffic", "Reduce stress", "Reduce cost", "Reduce sleep"], "answer": "B", "explanation": "Exercise can reduce stress", "passage": {"title": "Learning Vocabulary", "text": "Learning vocabulary is not only about memorizing word lists. Learners need to see words in context, use them in sentences, and review them many times. For example, the word “reduce” may be easier to remember when it appears in a sentence such as “Exercise can reduce stress.” Flashcards can help, but they work best when learners include example sentences and review difficult words more often."}}, {"id": 98, "part": "Reading", "prompt": "According to the passage, flashcards work best when they include:", "options": ["pictures only", "example sentences", "no review", "difficult grammar only"], "answer": "B", "explanation": "flashcards ดีขึ้นเมื่อมี example sentences", "passage": {"title": "Learning Vocabulary", "text": "Learning vocabulary is not only about memorizing word lists. Learners need to see words in context, use them in sentences, and review them many times. For example, the word “reduce” may be easier to remember when it appears in a sentence such as “Exercise can reduce stress.” Flashcards can help, but they work best when learners include example sentences and review difficult words more often."}}, {"id": 99, "part": "Reading", "prompt": "The word “context” means:", "options": ["the situation around a word", "a wrong answer", "a type of test room", "a short break"], "answer": "A", "explanation": "context = สถานการณ์/บริบทรอบคำ", "passage": {"title": "Learning Vocabulary", "text": "Learning vocabulary is not only about memorizing word lists. Learners need to see words in context, use them in sentences, and review them many times. For example, the word “reduce” may be easier to remember when it appears in a sentence such as “Exercise can reduce stress.” Flashcards can help, but they work best when learners include example sentences and review difficult words more often."}}, {"id": 100, "part": "Reading", "prompt": "What should learners review more often?", "options": ["Easy words only", "Difficult words", "Words they already know perfectly", "Unrelated topics"], "answer": "B", "explanation": "difficult words ต้องทบทวนบ่อยกว่า", "passage": {"title": "Learning Vocabulary", "text": "Learning vocabulary is not only about memorizing word lists. Learners need to see words in context, use them in sentences, and review them many times. For example, the word “reduce” may be easier to remember when it appears in a sentence such as “Exercise can reduce stress.” Flashcards can help, but they work best when learners include example sentences and review difficult words more often."}}];
+const studyPlan = [[1,"Day 1","วัดพื้นฐาน","ทำข้อสอบจำลอง 100 ข้อ จับเวลา 3 ชั่วโมง (โหมดสอบ)"],[2,"Day 2","วิเคราะห์จุดอ่อน","ตรวจคะแนน แยกข้อผิดเป็น Listening / Vocab / Grammar / Conversation / Reading"],[3,"Day 3","Grammar core 1","Tense, subject-verb agreement, article"],[4,"Day 4","Vocabulary 1","ศัพท์ B1–B2: health, education, work, daily life 50 คำ"],[5,"Day 5","Listening 1","ฟัง BBC 6 Minute English 2 ตอน + จด keyword"],[6,"Day 6","Reading 1","ฝึก skimming/scanning 3 passages"],[7,"Day 7","Structure 1","Clause, relative pronoun, conjunction"],[8,"Day 8","Conversation 1","ฝึกประโยคตอบรับ/ปฏิเสธ/ขอโทษ/ขอความช่วยเหลือ"],[9,"Day 9","Vocabulary 2","Prefix/suffix/root word + synonym/antonym"],[10,"Day 10","Listening 2","ฝึกฟังตัวเลข เวลา สถานที่ เหตุผล และ intention"],[11,"Day 11","Grammar core 2","Gerund/infinitive, modal verbs, passive voice"],[12,"Day 12","Reading 2","Main idea / inference / reference words"],[13,"Day 13","Mini test 1","ทำข้อสอบจำลอง 50 ข้อ จับเวลา 90 นาที"],[14,"Day 14","Review 1","แก้ข้อผิดจาก Mini test 1"],[15,"Day 15","Structure 2","Error identification 50 ข้อ"],[16,"Day 16","Listening 3","ฟัง Cambridge/BBC/Oxford 30–45 นาที"],[17,"Day 17","Reading 3","Passage ยาว 4 เรื่อง จับเวลา"],[18,"Day 18","Vocabulary 3","Collocation: make/do/take/have, academic words"],[19,"Day 19","Mini test 2","ทำข้อสอบจำลอง 75 ข้อ จับเวลา 2 ชั่วโมง"],[20,"Day 20","Review 2","ทำ error log: ข้อผิดซ้ำ 20 จุด"],[21,"Day 21","Full mock 1","ทำ mock 100 ข้อ 3 ชั่วโมง"],[22,"Day 22","ซ่อมเฉพาะจุด","Grammar/Vocab/Reading ตามคะแนนต่ำสุด"],[23,"Day 23","Full mock 2","ทำ mock 100 ข้อ 3 ชั่วโมง"],[24,"Day 24","Final review","ทวน error log + ศัพท์ผิดซ้ำ + grammar pattern"],[25,"Day 25","เบาแต่คม","อ่านเฉพาะ short note ห้ามอัดเนื้อหาใหม่หนัก"],[26,"Day 26","วันสอบ","ไปก่อนเวลา เตรียมบัตร ดินสอ 2B ยางลบ กบเหลา"]];
+const resources = [{"title":"KKU KEPT-X official page","type":"ทางการ","use":"เช็กปฏิทิน สมัครสอบ รายชื่อผู้เข้าสอบ และคู่มือ","url":"https://kept.kku.ac.th/web/pages/start"},{"title":"British Council LearnEnglish","type":"ฟรี","use":"Grammar / Vocabulary / Reading ระดับ B1–B2","url":"https://learnenglish.britishcouncil.org/free-resources"},{"title":"BBC Learning English","type":"ฟรี","use":"Listening, grammar, vocabulary โดยเฉพาะ 6 Minute English","url":"https://www.bbclearningenglish.org/"},{"title":"Cambridge B1 Preliminary Preparation","type":"ฟรี","use":"Sample test และ answer key สำหรับฝึกจับเวลา","url":"https://www.cambridgeenglish.org/vn/exams-and-tests/preliminary/preparation/"},{"title":"Cambridge B2 First Preparation","type":"ฟรี","use":"Reading & Use of English ระดับยากขึ้น","url":"https://www.cambridgeenglish.org/exams-and-tests/first/preparation/"},{"title":"Oxford Online English","type":"ฟรี","use":"YouTube/website สำหรับ Listening, Grammar, Speaking","url":"https://www.oxfordonlineenglish.com/"},{"title":"engVid","type":"ฟรี","use":"คลิป Grammar / Vocabulary / Pronunciation หลายหัวข้อ","url":"https://www.engvid.com/english-resources/"},{"title":"BBC Learning English YouTube","type":"ฟรี","use":"ฟังภาษาอังกฤษสั้น ๆ ทุกวัน","url":"https://www.youtube.com/@bbclearningenglish"}];
+const questions = [{"id":1,"part":"Listening","prompt":"“The workshop will begin at 9:30 instead of 9:00 because the projector is not working.”\nWhy is the workshop delayed?","options":["The speaker is late","The projector has a problem","The room is too small","The participants are absent"],"answer":"B","explanation":"projector is not working = เครื่องฉายมีปัญหา"},{"id":2,"part":"Listening","prompt":"“Please submit your registration form by Friday. Late forms will not be accepted.”\nWhat must listeners do?","options":["Pay the fee on Friday","Attend a meeting on Friday","Submit the form by Friday","Cancel their registration"],"answer":"C","explanation":"submit by Friday = ส่งภายในวันศุกร์"},{"id":3,"part":"Listening","prompt":"“The cafeteria on the first floor is closed today, but drinks are available near the main entrance.”\nWhere can people buy drinks?","options":["On the first floor","Near the main entrance","In the cafeteria","At the library"],"answer":"B","explanation":"drinks are available near the main entrance"},{"id":4,"part":"Listening","prompt":"“Due to heavy rain, the outdoor activity has been moved to Room 205.”\nWhy was the activity moved?","options":["The room was reserved","The weather was bad","The activity was cancelled","The class was full"],"answer":"B","explanation":"due to heavy rain = เพราะฝนตกหนัก"},{"id":5,"part":"Listening","prompt":"“Students who need a certificate should contact the language center after the results are announced.”\nWhen should students contact the center?","options":["Before registration","During the exam","After results are announced","On the exam day"],"answer":"C","explanation":"after results are announced"},{"id":6,"part":"Listening","prompt":"“The library will close one hour earlier than usual because of staff training.”\nWhat is happening at the library?","options":["It will open late","It will close early","It will move to another building","It will cancel staff training"],"answer":"B","explanation":"close one hour earlier = ปิดเร็วขึ้น"},{"id":7,"part":"Listening","prompt":"“The bus to the city center leaves every thirty minutes from Gate 3.”\nHow often does the bus leave?","options":["Every 10 minutes","Every 15 minutes","Every 30 minutes","Every hour"],"answer":"C","explanation":"every thirty minutes"},{"id":8,"part":"Listening","prompt":"“Please keep your mobile phone in silent mode during the presentation.”\nWhat are listeners asked to do?","options":["Turn off the projector","Speak more quietly","Put phones on silent mode","Leave the room"],"answer":"C","explanation":"keep mobile phone in silent mode"},{"id":9,"part":"Listening","prompt":"“The application deadline has been extended from Monday to Wednesday.”\nWhat changed?","options":["The fee","The deadline","The location","The interview time"],"answer":"B","explanation":"deadline extended"},{"id":10,"part":"Listening","prompt":"“Because of construction, visitors must use the side entrance this week.”\nWhich entrance should visitors use?","options":["The main entrance","The back gate","The side entrance","The emergency exit"],"answer":"C","explanation":"use the side entrance"},{"id":11,"part":"Listening","prompt":"Woman: “Did you finish the report?”\nMan: “Almost. I just need to check the references.”\nWhat does the man still need to do?","options":["Print the report","Check the references","Write the conclusion","Submit the report"],"answer":"B","explanation":"need to check the references"},{"id":12,"part":"Listening","prompt":"Man: “Would you like coffee or tea?”\nWoman: “Tea, please. I’ve already had two cups of coffee today.”\nWhat does the woman choose?","options":["Coffee","Tea","Juice","Water"],"answer":"B","explanation":"Tea, please"},{"id":13,"part":"Listening","prompt":"Woman: “The meeting starts at two, right?”\nMan: “Actually, it was changed to three.”\nWhen will the meeting start?","options":["1:00","2:00","3:00","4:00"],"answer":"C","explanation":"changed to three"},{"id":14,"part":"Listening","prompt":"Man: “How was the lecture?”\nWoman: “Useful, but a little too fast for me.”\nWhat does the woman think?","options":["The lecture was useless","The lecture was too slow","The lecture was useful but fast","The lecture was cancelled"],"answer":"C","explanation":"useful but fast"},{"id":15,"part":"Listening","prompt":"Woman: “Can you help me carry these books?”\nMan: “Sure. Where do you want them?”\nWhat will the man do?","options":["Buy books","Carry books","Read books","Return books"],"answer":"B","explanation":"help me carry these books"},{"id":16,"part":"Listening","prompt":"Man: “I forgot my student ID.”\nWoman: “You should talk to the staff at the entrance.”\nWhat should the man do?","options":["Go home","Call his teacher","Talk to the staff","Take another exam"],"answer":"C","explanation":"talk to the staff"},{"id":17,"part":"Listening","prompt":"Woman: “This room is too cold.”\nMan: “I’ll ask someone to adjust the air conditioner.”\nWhat will the man do?","options":["Open a window","Adjust the lights","Ask about the air conditioner","Leave the room"],"answer":"C","explanation":"ask someone to adjust the air conditioner"},{"id":18,"part":"Listening","prompt":"Man: “Are you taking the bus?”\nWoman: “No, my sister is picking me up.”\nHow will the woman go?","options":["By bus","By taxi","With her sister","On foot"],"answer":"C","explanation":"sister is picking me up"},{"id":19,"part":"Listening","prompt":"Woman: “I can’t find my seat number.”\nMan: “It’s on the list near the door.”\nWhere is the list?","options":["Near the door","On the desk","In the hallway","At the office"],"answer":"A","explanation":"list near the door"},{"id":20,"part":"Listening","prompt":"Man: “Do you want to join the study group tonight?”\nWoman: “I’d love to, but I have a night shift.”\nWhy can’t the woman join?","options":["She is sick","She has to work","She forgot","She dislikes studying"],"answer":"B","explanation":"night shift = ต้องทำงาน"},{"id":21,"part":"Listening","prompt":"“Good morning. This is a reminder that all participants must bring a valid ID card and arrive at least thirty minutes before the test starts.”\nWhat must participants bring?","options":["A notebook","A valid ID card","A calculator","A textbook"],"answer":"B","explanation":"bring a valid ID card"},{"id":22,"part":"Listening","prompt":"Same announcement: Why should participants arrive early?","options":["To choose their seats","To register and prepare before the test","To meet friends","To buy stationery"],"answer":"B","explanation":"arrive 30 minutes before = ลงทะเบียน/เตรียมตัว"},{"id":23,"part":"Listening","prompt":"“A new English club will meet every Wednesday afternoon. Members will practise speaking, vocabulary, and short presentations.”\nHow often will the club meet?","options":["Every day","Every Wednesday afternoon","Every Friday morning","Once a month"],"answer":"B","explanation":"every Wednesday afternoon"},{"id":24,"part":"Listening","prompt":"Same announcement: What activity is included?","options":["Cooking","Dancing","Short presentations","Drawing"],"answer":"C","explanation":"short presentations"},{"id":25,"part":"Listening","prompt":"“The train has been delayed for fifteen minutes because of technical problems. Passengers are advised to wait on Platform 2.”\nHow long is the delay?","options":["5 minutes","10 minutes","15 minutes","30 minutes"],"answer":"C","explanation":"delayed for fifteen minutes"},{"id":26,"part":"Listening","prompt":"Same announcement: Where should passengers wait?","options":["Platform 1","Platform 2","Ticket office","Waiting room"],"answer":"B","explanation":"wait on Platform 2"},{"id":27,"part":"Listening","prompt":"“Many students fail to improve their English because they study passively. Watching videos is useful, but learners must also review vocabulary and practise answering questions.”\nWhat is the main idea?","options":["Videos are useless","Students should study actively","Vocabulary is not important","English is easy"],"answer":"B","explanation":"study actively ไม่ใช่ดูคลิปเฉย ๆ"},{"id":28,"part":"Listening","prompt":"Same talk: What should learners do after watching videos?","options":["Sleep immediately","Review vocabulary and practise questions","Stop studying grammar","Watch movies only"],"answer":"B","explanation":"review vocabulary and practise questions"},{"id":29,"part":"Listening","prompt":"“The hospital will introduce a new online appointment system next month. Patients can choose a date, receive confirmation, and change their appointment if necessary.”\nWhat will the new system allow patients to do?","options":["Choose and change appointments","Buy medicine online","Talk to nurses at night","Receive surgery at home"],"answer":"A","explanation":"choose date and change appointment"},{"id":30,"part":"Listening","prompt":"Same announcement: When will the system start?","options":["Today","Tomorrow","Next week","Next month"],"answer":"D","explanation":"next month"},{"id":31,"part":"Vocabulary","prompt":"The nurse gave the patient clear **instructions** before discharge.\nThe word “instructions” is closest in meaning to:","options":["complaints","directions","results","problems"],"answer":"B","explanation":"instructions = directions = คำแนะนำ/คำสั่ง"},{"id":32,"part":"Vocabulary","prompt":"The hospital has **implemented** a new safety policy.","options":["ignored","delayed","introduced","refused"],"answer":"C","explanation":"implement = introduce / put into practice"},{"id":33,"part":"Vocabulary","prompt":"The manager asked staff to **complete** the form by noon.","options":["finish","lose","explain","copy"],"answer":"A","explanation":"complete = finish"},{"id":34,"part":"Vocabulary","prompt":"The medicine should be kept in a **cool** place.","options":["noisy","warm","cold or not hot","crowded"],"answer":"C","explanation":"cool = ไม่ร้อน/ค่อนข้างเย็น"},{"id":35,"part":"Vocabulary","prompt":"The results were **accurate** because the data were checked twice.","options":["correct","late","simple","private"],"answer":"A","explanation":"accurate = correct"},{"id":36,"part":"Vocabulary","prompt":"Students should **review** their mistakes before taking another test.","options":["forget","examine again","create","avoid"],"answer":"B","explanation":"review = examine again"},{"id":37,"part":"Vocabulary","prompt":"The speaker gave a **brief** explanation.","options":["very long","short","confusing","expensive"],"answer":"B","explanation":"brief = short"},{"id":38,"part":"Vocabulary","prompt":"The clinic is **located** near the main road.","options":["found","built","placed","opened"],"answer":"C","explanation":"located = situated / placed"},{"id":39,"part":"Vocabulary","prompt":"The patient’s condition was **stable** overnight.","options":["not changing dangerously","getting worse quickly","very painful","unknown"],"answer":"A","explanation":"stable = คงที่ ไม่แย่ลง"},{"id":40,"part":"Vocabulary","prompt":"The teacher asked for an **additional** example.","options":["extra","final","wrong","basic"],"answer":"A","explanation":"additional = extra"},{"id":41,"part":"Vocabulary","prompt":"The new system will **reduce** waiting time.","options":["increase","shorten","measure","explain"],"answer":"B","explanation":"reduce = decrease / shorten"},{"id":42,"part":"Vocabulary","prompt":"The team worked together to **solve** the problem.","options":["create","understand","fix","avoid"],"answer":"C","explanation":"solve = fix / find an answer"},{"id":43,"part":"Structure / Grammar","prompt":"She usually ______ to work by bus.","options":["go","goes","going","gone"],"answer":"B","explanation":"She + verb เติม s/es"},{"id":44,"part":"Structure / Grammar","prompt":"The report ______ yesterday.","options":["submit","submitted","was submitted","has submitting"],"answer":"C","explanation":"passive voice: was submitted"},{"id":45,"part":"Structure / Grammar","prompt":"If I ______ more time, I would review the lesson again.","options":["have","had","will have","having"],"answer":"B","explanation":"second conditional: if + past simple"},{"id":46,"part":"Structure / Grammar","prompt":"The students ______ in the classroom now.","options":["study","studied","are studying","studies"],"answer":"C","explanation":"now = present continuous"},{"id":47,"part":"Structure / Grammar","prompt":"This is the book ______ I borrowed from the library.","options":["who","whom","which","where"],"answer":"C","explanation":"book = thing ใช้ which"},{"id":48,"part":"Structure / Grammar","prompt":"He is interested ______ learning English.","options":["on","in","at","for"],"answer":"B","explanation":"interested in"},{"id":49,"part":"Structure / Grammar","prompt":"Neither the teacher nor the students ______ ready.","options":["is","are","was","be"],"answer":"B","explanation":"nor ใกล้ students = plural → are"},{"id":50,"part":"Structure / Grammar","prompt":"The exam was difficult; ______, most students passed.","options":["however","because","although","unless"],"answer":"A","explanation":"however = อย่างไรก็ตาม"},{"id":51,"part":"Structure / Grammar","prompt":"I have lived in Khon Kaen ______ 2010.","options":["for","since","during","from"],"answer":"B","explanation":"since + จุดเริ่มต้นของเวลา"},{"id":52,"part":"Structure / Grammar","prompt":"She speaks English ______ than her brother.","options":["fluent","more fluent","more fluently","fluently"],"answer":"C","explanation":"speak ต้องใช้ adverb: fluently"},{"id":53,"part":"Structure / Grammar","prompt":"The doctor advised him ______ smoking.","options":["stop","to stop","stopping","stopped"],"answer":"B","explanation":"advise someone to do something"},{"id":54,"part":"Structure / Grammar","prompt":"By the time we arrived, the meeting ______.","options":["starts","started","had started","will start"],"answer":"C","explanation":"เหตุการณ์เกิดก่อนอดีตอีกเหตุการณ์ = past perfect"},{"id":55,"part":"Structure / Grammar","prompt":"You ______ bring your ID card on the test day.","options":["must","may not","would","used to"],"answer":"A","explanation":"must = ต้อง"},{"id":56,"part":"Structure / Grammar","prompt":"The information ______ useful for new students.","options":["are","is","were","be"],"answer":"B","explanation":"information เป็น uncountable noun ใช้ is"},{"id":57,"part":"Structure / Grammar","prompt":"I don’t know ______ she left early.","options":["what","where","why","which"],"answer":"C","explanation":"left early เพราะอะไร = why"},{"id":58,"part":"Structure / Grammar","prompt":"The room is not large enough ______ 100 people.","options":["hold","holding","to hold","held"],"answer":"C","explanation":"enough to do something"},{"id":59,"part":"Structure / Grammar","prompt":"She has already ______ her homework.","options":["finish","finished","finishing","finishes"],"answer":"B","explanation":"present perfect: has + V3"},{"id":60,"part":"Structure / Grammar","prompt":"The man ______ car was stolen called the police.","options":["who","whose","which","whom"],"answer":"B","explanation":"whose แสดงความเป็นเจ้าของ"},{"id":61,"part":"Structure / Grammar","prompt":"Please speak slowly ______ everyone can understand you.","options":["so that","because of","unless","although"],"answer":"A","explanation":"so that = เพื่อให้"},{"id":62,"part":"Structure / Grammar","prompt":"There are ______ books on the table.","options":["much","many","a little","any"],"answer":"B","explanation":"books นับได้พหูพจน์ ใช้ many"},{"id":63,"part":"Structure / Grammar","prompt":"I look forward to ______ from you soon.","options":["hear","heard","hearing","have heard"],"answer":"C","explanation":"look forward to + V-ing"},{"id":64,"part":"Conversation","prompt":"A: “Thank you for your help.”\nB: “______”","options":["Never mind.","You’re welcome.","I’m sorry.","That’s too bad."],"answer":"B","explanation":"ตอบรับคำขอบคุณ"},{"id":65,"part":"Conversation","prompt":"A: “I’m sorry I’m late.”\nB: “______”","options":["That’s all right.","Congratulations.","Good luck.","You are welcome."],"answer":"A","explanation":"ตอบรับคำขอโทษ"},{"id":66,"part":"Conversation","prompt":"A: “Could you tell me where the library is?”\nB: “______”","options":["I don’t read books.","It’s next to the cafeteria.","Yes, I like it.","No, I couldn’t."],"answer":"B","explanation":"ถามสถานที่ ต้องบอกตำแหน่ง"},{"id":67,"part":"Conversation","prompt":"A: “Would you like to join us for lunch?”\nB: “______”","options":["Yes, I’d love to.","It is delicious.","I eat rice.","I am a nurse."],"answer":"A","explanation":"ตอบรับคำชวน"},{"id":68,"part":"Conversation","prompt":"A: “How was your exam?”\nB: “______”","options":["It starts at nine.","It was quite difficult.","It is in Room 204.","I have two pencils."],"answer":"B","explanation":"ถามผลสอบ/ความรู้สึกต่อสอบ"},{"id":69,"part":"Conversation","prompt":"A: “May I borrow your pen?”\nB: “______”","options":["Sure, here you are.","Yes, I am.","No, it doesn’t.","I’m fine."],"answer":"A","explanation":"ขอยืมของ"},{"id":70,"part":"Conversation","prompt":"A: “I have a headache.”\nB: “______”","options":["That sounds great.","You should take a rest.","Congratulations.","I’m glad to hear that."],"answer":"B","explanation":"ให้คำแนะนำเมื่อปวดหัว"},{"id":71,"part":"Conversation","prompt":"A: “What does this word mean?”\nB: “______”","options":["It means ‘to improve’.","I mean tomorrow.","It is on the table.","Yes, it is."],"answer":"A","explanation":"ถามความหมายคำศัพท์"},{"id":72,"part":"Conversation","prompt":"A: “Could you speak more slowly, please?”\nB: “______”","options":["Of course.","I don’t know the answer.","It’s very fast.","I can read."],"answer":"A","explanation":"ตอบรับคำขออย่างสุภาพ"},{"id":73,"part":"Conversation","prompt":"A: “I passed the English test!”\nB: “______”","options":["I’m sorry.","Congratulations!","That’s impossible.","Please wait."],"answer":"B","explanation":"แสดงความยินดี"},{"id":74,"part":"Conversation","prompt":"A: “Can I sit here?”\nB: “______”","options":["Yes, the weather is nice.","Sure, go ahead.","I’m going home.","It costs 50 baht."],"answer":"B","explanation":"อนุญาตให้นั่ง"},{"id":75,"part":"Conversation","prompt":"A: “I missed the bus.”\nB: “______”","options":["That’s too bad.","You’re welcome.","Nice to meet you.","Yes, I can."],"answer":"A","explanation":"แสดงความเห็นใจ"},{"id":76,"part":"Reading","prompt":"What is the main idea of the passage?","options":["Students should study all day.","Focused study is more effective than long distracted study.","Messages help students learn.","Breaks are harmful."],"answer":"B","explanation":"main idea คือเรียนแบบมีสมาธิดีกว่านั่งนานแต่เสียสมาธิ","passage":{"title":"Time Management","text":"Many students believe that studying longer always leads to better results. However, research habits matter more than the number of hours alone. A student who studies for two focused hours may learn more than another student who sits with a book for five hours while checking messages every few minutes. Good time management includes setting clear goals, taking short breaks, and reviewing mistakes after practice tests."}},{"id":77,"part":"Reading","prompt":"According to the passage, what should students review?","options":["Their mistakes","Their phones","Their friends’ answers","Their schedules only"],"answer":"A","explanation":"passage บอกให้ review mistakes","passage":{"title":"Time Management","text":"Many students believe that studying longer always leads to better results. However, research habits matter more than the number of hours alone. A student who studies for two focused hours may learn more than another student who sits with a book for five hours while checking messages every few minutes. Good time management includes setting clear goals, taking short breaks, and reviewing mistakes after practice tests."}},{"id":78,"part":"Reading","prompt":"The word “distracted” is closest in meaning to:","options":["focused","interrupted","prepared","successful"],"answer":"B","explanation":"distracted = interrupted / เสียสมาธิ","passage":{"title":"Time Management","text":"Many students believe that studying longer always leads to better results. However, research habits matter more than the number of hours alone. A student who studies for two focused hours may learn more than another student who sits with a book for five hours while checking messages every few minutes. Good time management includes setting clear goals, taking short breaks, and reviewing mistakes after practice tests."}},{"id":79,"part":"Reading","prompt":"Which is an example of good time management?","options":["Studying without goals","Checking messages often","Taking short breaks","Reading without practice"],"answer":"C","explanation":"short breaks เป็นส่วนหนึ่งของ good time management","passage":{"title":"Time Management","text":"Many students believe that studying longer always leads to better results. However, research habits matter more than the number of hours alone. A student who studies for two focused hours may learn more than another student who sits with a book for five hours while checking messages every few minutes. Good time management includes setting clear goals, taking short breaks, and reviewing mistakes after practice tests."}},{"id":80,"part":"Reading","prompt":"What can be inferred from the passage?","options":["Quality of study matters.","Five hours is always best.","Students should never rest.","Practice tests are useless."],"answer":"A","explanation":"อนุมานได้ว่าคุณภาพการเรียนสำคัญ","passage":{"title":"Time Management","text":"Many students believe that studying longer always leads to better results. However, research habits matter more than the number of hours alone. A student who studies for two focused hours may learn more than another student who sits with a book for five hours while checking messages every few minutes. Good time management includes setting clear goals, taking short breaks, and reviewing mistakes after practice tests."}},{"id":81,"part":"Reading","prompt":"What is the passage mainly about?","options":["The importance of sleep","The history of exams","The best food for students","The danger of exercise"],"answer":"A","explanation":"passage พูดเรื่องความสำคัญของการนอน","passage":{"title":"Healthy Sleep","text":"Sleep is essential for memory, mood, and physical health. Adults generally need enough regular sleep to function well during the day. Lack of sleep can reduce concentration and make people more likely to make mistakes. For students preparing for an exam, sleeping well before the test may be as important as reviewing lessons. Studying all night may feel productive, but it often leads to poor performance the next day."}},{"id":82,"part":"Reading","prompt":"Lack of sleep can reduce:","options":["concentration","sunlight","transportation","temperature"],"answer":"A","explanation":"lack of sleep reduces concentration","passage":{"title":"Healthy Sleep","text":"Sleep is essential for memory, mood, and physical health. Adults generally need enough regular sleep to function well during the day. Lack of sleep can reduce concentration and make people more likely to make mistakes. For students preparing for an exam, sleeping well before the test may be as important as reviewing lessons. Studying all night may feel productive, but it often leads to poor performance the next day."}},{"id":83,"part":"Reading","prompt":"According to the passage, studying all night may lead to:","options":["better memory","poor performance","stronger muscles","more free time"],"answer":"B","explanation":"studying all night → poor performance","passage":{"title":"Healthy Sleep","text":"Sleep is essential for memory, mood, and physical health. Adults generally need enough regular sleep to function well during the day. Lack of sleep can reduce concentration and make people more likely to make mistakes. For students preparing for an exam, sleeping well before the test may be as important as reviewing lessons. Studying all night may feel productive, but it often leads to poor performance the next day."}},{"id":84,"part":"Reading","prompt":"The word “essential” is closest in meaning to:","options":["unnecessary","expensive","necessary","dangerous"],"answer":"C","explanation":"essential = necessary","passage":{"title":"Healthy Sleep","text":"Sleep is essential for memory, mood, and physical health. Adults generally need enough regular sleep to function well during the day. Lack of sleep can reduce concentration and make people more likely to make mistakes. For students preparing for an exam, sleeping well before the test may be as important as reviewing lessons. Studying all night may feel productive, but it often leads to poor performance the next day."}},{"id":85,"part":"Reading","prompt":"What does the passage suggest before an exam?","options":["Avoid all sleep","Sleep well","Eat only snacks","Stop reviewing forever"],"answer":"B","explanation":"ควรนอนให้ดี","passage":{"title":"Healthy Sleep","text":"Sleep is essential for memory, mood, and physical health. Adults generally need enough regular sleep to function well during the day. Lack of sleep can reduce concentration and make people more likely to make mistakes. For students preparing for an exam, sleeping well before the test may be as important as reviewing lessons. Studying all night may feel productive, but it often leads to poor performance the next day."}},{"id":86,"part":"Reading","prompt":"What is one advantage of online learning?","options":["It removes all exams","Learners can study at their own pace","It requires no effort","It is always free"],"answer":"B","explanation":"study at their own pace","passage":{"title":"Online Learning","text":"Online learning has become common in many countries. It allows learners to study at their own pace and review lessons whenever they need. However, it also requires discipline. Without a regular schedule, learners may postpone their lessons and forget important content. Successful online learners often set weekly goals, take notes, and test themselves regularly."}},{"id":87,"part":"Reading","prompt":"What problem may occur without a regular schedule?","options":["Learners may postpone lessons","Learners may become teachers","Learners may finish too early","Learners may lose internet forever"],"answer":"A","explanation":"ไม่มี schedule → postpone lessons","passage":{"title":"Online Learning","text":"Online learning has become common in many countries. It allows learners to study at their own pace and review lessons whenever they need. However, it also requires discipline. Without a regular schedule, learners may postpone their lessons and forget important content. Successful online learners often set weekly goals, take notes, and test themselves regularly."}},{"id":88,"part":"Reading","prompt":"The word “discipline” means:","options":["the ability to control oneself","a type of food","a school building","a computer program"],"answer":"A","explanation":"discipline = ควบคุมตัวเองได้","passage":{"title":"Online Learning","text":"Online learning has become common in many countries. It allows learners to study at their own pace and review lessons whenever they need. However, it also requires discipline. Without a regular schedule, learners may postpone their lessons and forget important content. Successful online learners often set weekly goals, take notes, and test themselves regularly."}},{"id":89,"part":"Reading","prompt":"Successful online learners often:","options":["avoid notes","set weekly goals","study only once a month","never test themselves"],"answer":"B","explanation":"set weekly goals","passage":{"title":"Online Learning","text":"Online learning has become common in many countries. It allows learners to study at their own pace and review lessons whenever they need. However, it also requires discipline. Without a regular schedule, learners may postpone their lessons and forget important content. Successful online learners often set weekly goals, take notes, and test themselves regularly."}},{"id":90,"part":"Reading","prompt":"What is the best title?","options":["How to Sleep Better","The Benefits and Challenges of Online Learning","Why Schools Should Close","Traveling Abroad"],"answer":"B","explanation":"ครอบคลุมทั้งข้อดีและความท้าทาย","passage":{"title":"Online Learning","text":"Online learning has become common in many countries. It allows learners to study at their own pace and review lessons whenever they need. However, it also requires discipline. Without a regular schedule, learners may postpone their lessons and forget important content. Successful online learners often set weekly goals, take notes, and test themselves regularly."}},{"id":91,"part":"Reading","prompt":"What is one benefit of public transportation?","options":["It increases traffic","It can reduce pollution","It makes fuel more expensive","It closes roads"],"answer":"B","explanation":"reduce air pollution","passage":{"title":"Public Transportation","text":"Public transportation can reduce traffic and air pollution in large cities. When more people use buses, trains, or shared transport, fewer private cars are needed on the road. This can save fuel and reduce travel costs. However, public transportation must be reliable, clean, and safe. If buses are late or trains are too crowded, people may return to using their own cars."}},{"id":92,"part":"Reading","prompt":"Why might people return to private cars?","options":["Public transport is reliable","Buses are late or trains are crowded","Tickets are free","Roads disappear"],"answer":"B","explanation":"buses late / trains crowded","passage":{"title":"Public Transportation","text":"Public transportation can reduce traffic and air pollution in large cities. When more people use buses, trains, or shared transport, fewer private cars are needed on the road. This can save fuel and reduce travel costs. However, public transportation must be reliable, clean, and safe. If buses are late or trains are too crowded, people may return to using their own cars."}},{"id":93,"part":"Reading","prompt":"The word “reliable” means:","options":["can be trusted","very dirty","extremely slow","impossible to use"],"answer":"A","explanation":"reliable = เชื่อถือได้","passage":{"title":"Public Transportation","text":"Public transportation can reduce traffic and air pollution in large cities. When more people use buses, trains, or shared transport, fewer private cars are needed on the road. This can save fuel and reduce travel costs. However, public transportation must be reliable, clean, and safe. If buses are late or trains are too crowded, people may return to using their own cars."}},{"id":94,"part":"Reading","prompt":"According to the passage, fewer private cars can:","options":["increase pollution","save fuel","stop all travel","reduce safety"],"answer":"B","explanation":"fewer cars can save fuel","passage":{"title":"Public Transportation","text":"Public transportation can reduce traffic and air pollution in large cities. When more people use buses, trains, or shared transport, fewer private cars are needed on the road. This can save fuel and reduce travel costs. However, public transportation must be reliable, clean, and safe. If buses are late or trains are too crowded, people may return to using their own cars."}},{"id":95,"part":"Reading","prompt":"What does the passage imply?","options":["Public transportation quality matters.","Everyone loves buses.","Cars should never be used.","Cities do not need transport."],"answer":"A","explanation":"คุณภาพขนส่งสาธารณะมีผลต่อการใช้","passage":{"title":"Public Transportation","text":"Public transportation can reduce traffic and air pollution in large cities. When more people use buses, trains, or shared transport, fewer private cars are needed on the road. This can save fuel and reduce travel costs. However, public transportation must be reliable, clean, and safe. If buses are late or trains are too crowded, people may return to using their own cars."}},{"id":96,"part":"Reading","prompt":"What is the main idea?","options":["Vocabulary learning requires context and review.","Word lists are always enough.","Flashcards are useless.","Sentences should be avoided."],"answer":"A","explanation":"ต้องเรียนจากบริบทและทบทวน","passage":{"title":"Learning Vocabulary","text":"Learning vocabulary is not only about memorizing word lists. Learners need to see words in context, use them in sentences, and review them many times. For example, the word “reduce” may be easier to remember when it appears in a sentence such as “Exercise can reduce stress.” Flashcards can help, but they work best when learners include example sentences and review difficult words more often."}},{"id":97,"part":"Reading","prompt":"What example is given for the word “reduce”?","options":["Reduce traffic","Reduce stress","Reduce cost","Reduce sleep"],"answer":"B","explanation":"Exercise can reduce stress","passage":{"title":"Learning Vocabulary","text":"Learning vocabulary is not only about memorizing word lists. Learners need to see words in context, use them in sentences, and review them many times. For example, the word “reduce” may be easier to remember when it appears in a sentence such as “Exercise can reduce stress.” Flashcards can help, but they work best when learners include example sentences and review difficult words more often."}},{"id":98,"part":"Reading","prompt":"According to the passage, flashcards work best when they include:","options":["pictures only","example sentences","no review","difficult grammar only"],"answer":"B","explanation":"flashcards ดีขึ้นเมื่อมี example sentences","passage":{"title":"Learning Vocabulary","text":"Learning vocabulary is not only about memorizing word lists. Learners need to see words in context, use them in sentences, and review them many times. For example, the word “reduce” may be easier to remember when it appears in a sentence such as “Exercise can reduce stress.” Flashcards can help, but they work best when learners include example sentences and review difficult words more often."}},{"id":99,"part":"Reading","prompt":"The word “context” means:","options":["the situation around a word","a wrong answer","a type of test room","a short break"],"answer":"A","explanation":"context = สถานการณ์/บริบทรอบคำ","passage":{"title":"Learning Vocabulary","text":"Learning vocabulary is not only about memorizing word lists. Learners need to see words in context, use them in sentences, and review them many times. For example, the word “reduce” may be easier to remember when it appears in a sentence such as “Exercise can reduce stress.” Flashcards can help, but they work best when learners include example sentences and review difficult words more often."}},{"id":100,"part":"Reading","prompt":"What should learners review more often?","options":["Easy words only","Difficult words","Words they already know perfectly","Unrelated topics"],"answer":"B","explanation":"difficult words ต้องทบทวนบ่อยกว่า","passage":{"title":"Learning Vocabulary","text":"Learning vocabulary is not only about memorizing word lists. Learners need to see words in context, use them in sentences, and review them many times. For example, the word “reduce” may be easier to remember when it appears in a sentence such as “Exercise can reduce stress.” Flashcards can help, but they work best when learners include example sentences and review difficult words more often."}}];
 
 const letters = ['A','B','C','D'];
-const STORE_KEY = 'kku_kept_mobile_practice_answers_v2';
-const PLAN_KEY  = 'kku_kept_mobile_plan_done_v1';
-const TOTAL = questions.length;
-const PART_ORDER = [...new Set(questions.map(q => q.part))];
-const PART_TH = {
-  'Listening': 'ฟังประกาศและบทสนทนา',
-  'Vocabulary': 'คำศัพท์',
-  'Structure / Grammar': 'โครงสร้างและไวยากรณ์',
-  'Conversation': 'บทสนทนาประจำวัน',
-  'Reading': 'การอ่านจับใจความ'
-};
-const RES_CLASS = {'ทางการ':'official', 'ฟรี':'free'};
-const LEVELS = [
-  [80, 'พร้อมดีมาก 🎯', 'ความพร้อมอยู่ในระดับดีมาก รักษาระดับด้วยการทำ mock เพิ่ม'],
-  [65, 'พอใช้ถึงดี แต่ต้องซ่อมจุดอ่อน ✅', 'มีโอกาสดี ต้องซ่อมจุดอ่อนให้ตรงจุด'],
-  [50, 'ยังเสี่ยง ต้องเร่งซ่อม Grammar + Reading ⚠️', 'ต้องเร่งซ่อมก่อนลงสนามจริง'],
-  [0,  'พื้นฐานยังไม่พอ ต้องติวเข้มทุกวัน 🔥', 'เริ่มจากปูพื้นฐานทีละส่วนก่อน']
-];
+const STORE_KEY = 'kku_kept_practice_v3';
+let state = { answers:{}, checked:false, showAll:false, mode:'practice', rate:0.85, shuffle:false, blockOrder:null, scriptOpen:{}, timerSec:0, timerRunning:false };
+try { state = Object.assign(state, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch(e){}
+if(state.timerRunning){ state.timerRunning = false; } // never auto-resume on load
 
-let state = { answers:{}, checked:false, showAll:false, filter:'ALL' };
-try {
-  const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-  state.answers = s.answers || {};
-  state.checked = !!s.checked;
-  state.showAll = !!s.showAll;
-} catch(e) {}
-let planDone = {};
-try { planDone = JSON.parse(localStorage.getItem(PLAN_KEY) || '{}') || {}; } catch(e) {}
+function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+function md(txt){ return String(txt).replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>'); }
 
-const $ = id => document.getElementById(id);
-function save(){
-  try { localStorage.setItem(STORE_KEY, JSON.stringify({answers:state.answers, checked:state.checked, showAll:state.showAll})); } catch(e) {}
-  updateProgress();
+/* ---------- Listening split: hide the dialogue/script, show only the question ---------- */
+function splitListening(prompt){
+  const lines = String(prompt).split('\n').map(l=>l.trim()).filter(l=>l!=='');
+  if(lines.length<=1) return { script:'', question: prompt };
+  return { script: lines.slice(0,-1).join('\n'), question: lines[lines.length-1] };
 }
-function savePlan(){ try { localStorage.setItem(PLAN_KEY, JSON.stringify(planDone)); } catch(e) {} }
-function md(t){ return String(t).replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>'); }
-function answeredCount(){ return Object.keys(state.answers).filter(k => state.answers[k]).length; }
-function isCorrect(q){ return state.answers[q.id] === q.answer; }
-function scoreOf(list){ return list.filter(isCorrect).length; }
-function showExpl(){ return state.checked || state.showAll; }
-function toast(msg){
-  const t = $('toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2400);
+function audioScriptFor(q){
+  const {script, question} = splitListening(q.prompt);
+  let text = script || question;
+  text = text.replace(/[“”"]/g,'').replace(/\bWoman:\s*/g,'Woman. ').replace(/\bMan:\s*/g,'Man. ').replace(/\bA:\s*/g,'').replace(/\bB:\s*/g,'');
+  return text.trim();
 }
 
-/* ---------- study plan ---------- */
+/* ---------- Blocks (keep reading passages & "Same announcement" items together) ---------- */
+function buildBlocks(){
+  const blocks=[];
+  questions.forEach(q=>{
+    const prev = blocks[blocks.length-1];
+    if(q.passage){
+      if(prev && prev.passageTitle===q.passage.title){ prev.qs.push(q); return; }
+      blocks.push({part:q.part, passageTitle:q.passage.title, passage:q.passage, qs:[q]}); return;
+    }
+    const sameAnn = /^Same /i.test(q.prompt.trim());
+    if(sameAnn && prev && prev.part==='Listening' && q.part==='Listening' && !prev.passage){ prev.qs.push(q); return; }
+    blocks.push({part:q.part, qs:[q]});
+  });
+  return blocks;
+}
+const BLOCKS = buildBlocks();
+function currentOrder(){
+  if(!state.shuffle) return BLOCKS.map((_,i)=>i);
+  if(!state.blockOrder || state.blockOrder.length!==BLOCKS.length){ state.blockOrder = shuffledIndices(BLOCKS.length); save(); }
+  return state.blockOrder;
+}
+function shuffledIndices(n){
+  const a=[...Array(n).keys()];
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+/* ---------- Rendering ---------- */
 function renderPlan(){
-  $('planList').innerHTML = studyPlan.map(d => {
-    const done = !!planDone[d[0]];
-    return `<button class="day ${done?'done':''}" aria-pressed="${done}" onclick="togglePlan(${d[0]})">
-      <span class="box">✓</span>
-      <span class="info"><span class="dn">${d[1]}</span><span class="ttl">${d[2]}</span><span class="det">${d[3]}</span></span>
-    </button>`;
-  }).join('');
-  updatePlanSum();
+  document.getElementById('planList').innerHTML = studyPlan.map(d=>`<div class="day"><div class="num">Day ${d[0]}</div><div class="date">${d[1]}</div><div><strong>${d[2]}</strong><span>${d[3]}</span></div></div>`).join('');
 }
-function togglePlan(n){
-  if (planDone[n]) delete planDone[n]; else planDone[n] = true;
-  savePlan(); renderPlan();
-}
-function updatePlanSum(){
-  const c = Object.keys(planDone).filter(k => planDone[k]).length;
-  $('planSum').textContent = `ทำแล้ว ${c}/${studyPlan.length} วัน`;
-}
-
-/* ---------- resources ---------- */
 function renderResources(){
-  $('resourceList').innerHTML = resources.map(r => {
-    const cls = RES_CLASS[r.type] || 'free';
-    return `<article class="res">
-      <h3>${r.title}</h3>
-      <p>${r.use}</p>
-      <div class="foot"><span class="badge ${cls}">${r.type}</span><a href="${r.url}" target="_blank" rel="noopener">เปิดลิงก์ ↗</a></div>
-    </article>`;
-  }).join('');
+  document.getElementById('resourceList').innerHTML = resources.map(r=>`<div class="resource"><b>${r.title}</b><span class="tag">${r.type}</span><p style="margin:.4rem 0">${r.use}</p><a href="${r.url}" target="_blank" rel="noopener">เปิดลิงก์ ↗</a></div>`).join('');
 }
 
-/* ---------- test ---------- */
-function renderChips(){
-  const cur = state.filter;
-  const all = `<button class="chip ${cur==='ALL'?'on':''}" onclick="setFilter('ALL')">ทั้งหมด<small>${answeredCount()}/${TOTAL}</small></button>`;
-  const parts = PART_ORDER.map(p => {
-    const qs = questions.filter(q => q.part === p);
-    const a = qs.filter(q => state.answers[q.id]).length;
-    return `<button class="chip ${cur===p?'on':''}" onclick="setFilter('${p}')">${p}<small>${a}/${qs.length}</small></button>`;
-  }).join('');
-  $('filterChips').innerHTML = all + parts;
-}
-function setFilter(f){
-  state.filter = f;
-  renderQuestions();
-}
-function cardHTML(q){
-  const show = showExpl();
-  const sel = state.answers[q.id];
-  const ok = sel === q.answer;
-  const opts = q.options.map((op, i) => {
-    const L = letters[i];
-    let cls = 'opt';
-    if (sel === L) cls += ' selected';
-    if (show) {
-      if (L === q.answer) cls += ' correct';
-      else if (sel === L) cls += ' wrong';
+function questionHTML(q){
+  const selected = state.answers[q.id];
+  const revealed = state.checked || state.showAll || (state.mode==='practice' && selected);
+  const isCorrect = selected === q.answer;
+  const isListening = q.part==='Listening';
+
+  let head='', bodyPrompt='';
+  if(isListening){
+    const {question} = splitListening(q.prompt);
+    const scriptText = audioScriptFor(q);
+    const openScript = state.scriptOpen[q.id] || state.checked || state.showAll;
+    head = `<div class="listenbar">
+        <button type="button" class="listenbtn play" onclick="speakQuestion(${q.id})">🔊 ฟังโจทย์</button>
+        <button type="button" class="listenbtn" onclick="speakQuestion(${q.id})">🔁 ฟังซ้ำ</button>
+        <button type="button" class="listenbtn" onclick="stopSpeech()">⏹ หยุด</button>
+        <button type="button" class="listenbtn" onclick="toggleScript(${q.id})">${openScript?'🙈 ซ่อนบทสนทนา':'📄 ดูบทสนทนา'}</button>
+      </div>
+      <div class="audiohint">ฟังก่อน ตอบก่อน แล้วค่อยกดดูบทสนทนาเพื่อตรวจสอบ</div>
+      <div class="scriptbox ${openScript?'':'hidden'}" id="script${q.id}">${splitListening(q.prompt).script||question}</div>`;
+    bodyPrompt = md(question);
+  } else {
+    bodyPrompt = md(q.prompt);
+  }
+
+  const opts = q.options.map((op,i)=>{
+    const letter = letters[i];
+    const sel = selected===letter;
+    let cls='option';
+    if(revealed){
+      if(letter===q.answer) cls+=' checked correct';
+      else if(sel && letter!==q.answer) cls+=' checked wrong';
     }
-    return `<button type="button" class="${cls}" role="radio" aria-checked="${sel===L}" onclick="answer(${q.id},'${L}')">
-      <span class="L">${L}</span><span>${op}</span></button>`;
+    return `<label class="${cls}"><input type="radio" name="q${q.id}" value="${letter}" ${sel?'checked':''} onchange="answer(${q.id},'${letter}')"><span class="letter">${letter}.</span><span>${op}</span></label>`;
   }).join('');
-  let verdict = '<span class="verdict none">ยังไม่ได้ตอบ</span>';
-  if (sel) verdict = ok ? '<span class="verdict ok">✅ ถูก</span>' : '<span class="verdict bad">❌ ผิด</span>';
-  let cls = '';
-  if (show && sel) cls = ok ? ' is-ok' : ' is-bad';
-  return `<article class="qcard${cls}" id="q${q.id}">
-    <div class="qtop"><span class="qid">ข้อ ${q.id}</span><span class="parttag">${q.part}</span></div>
-    <div class="prompt">${md(q.prompt)}</div>
-    <div class="opts" role="radiogroup">${opts}</div>
-    <div class="explain ${show?'show':''}">
-      <div>${verdict} | คำตอบที่ถูก: <b>${q.answer}</b></div>
-      <div class="why">เหตุผล: ${q.explanation}</div>
-    </div>
-  </article>`;
+
+  const status = !selected ? 'ยังไม่ตอบ' : isCorrect ? 'ถูก' : 'ผิด';
+  const verdict = isCorrect ? `<span class="ok">✅ ${status}</span>` : selected ? `<span class="bad">❌ ${status}</span>` : '<b>ยังไม่ตอบ</b>';
+  const explain = `<div class="explain ${revealed?'show':''}"><div>${verdict} | คำตอบที่ถูก: <b>${q.answer}</b></div><div>เหตุผล: ${q.explanation}</div></div>`;
+
+  return `<article class="qcard" id="q${q.id}"><div class="qtop"><span class="qid">ข้อ ${q.id}</span><span class="parttag">${q.part}</span></div>${head}<div class="prompt">${bodyPrompt}</div>${opts}${explain}</article>`;
 }
+
 function renderQuestions(){
-  const list = state.filter === 'ALL' ? questions : questions.filter(q => q.part === state.filter);
-  let lastPart = '', lastTitle = '';
-  $('questionList').innerHTML = list.map(q => {
-    let head = '', pass = '';
-    if (q.part !== lastPart) {
-      lastPart = q.part; lastTitle = '';
-      head = `<div class="part-head"><h3>Part: ${q.part}</h3><span>${PART_TH[q.part]||''}</span></div>`;
-    }
-    if (q.passage && q.passage.title !== lastTitle) {
-      lastTitle = q.passage.title;
-      pass = `<div class="passage"><div class="passage-title">📄 ${q.passage.title}</div><p>${q.passage.text}</p></div>`;
-    }
-    return head + pass + cardHTML(q);
+  const root = document.getElementById('questionList');
+  const order = currentOrder();
+  let lastPart='';
+  root.innerHTML = order.map(bi=>{
+    const b = BLOCKS[bi];
+    let html='';
+    if(!state.shuffle && b.part!==lastPart){ lastPart=b.part; html += `<h3>Part: ${b.part}</h3>`; }
+    if(b.passage){ html += `<div class="passage"><b>${b.passage.title}</b><br>${b.passage.text}</div>`; }
+    html += b.qs.map(questionHTML).join('');
+    return html;
   }).join('');
+  syncSegments();
   updateProgress();
 }
-function answer(id, L){
-  state.answers[id] = L;
-  save();
-  const el = $('q' + id);
-  if (el) el.outerHTML = cardHTML(questions.find(x => x.id === id));
+
+/* ---------- Interaction ---------- */
+function answer(id,val){ state.answers[id]=val; save(); renderQuestions(); }
+function toggleScript(id){ state.scriptOpen[id] = !state.scriptOpen[id]; save(); renderQuestions(); }
+
+function speakQuestion(id){
+  if(!('speechSynthesis' in window)){ alert('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง กรุณาใช้ Google Chrome หรือ Microsoft Edge'); return; }
+  const q = questions.find(x=>x.id===id); if(!q) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(audioScriptFor(q));
+  utter.lang='en-US'; utter.rate = state.rate; utter.pitch=1;
+  const voices = window.speechSynthesis.getVoices();
+  const en = voices.find(v=>/^en(-|_)/i.test(v.lang));
+  if(en) utter.voice = en;
+  window.speechSynthesis.speak(utter);
 }
+function stopSpeech(){ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+if('speechSynthesis' in window){ window.speechSynthesis.onvoiceschanged = ()=>{}; }
+
+function setMode(m){ state.mode=m; save(); renderQuestions(); }
+function setRate(r){ state.rate=parseFloat(r); save(); syncSegments(); }
+function syncSegments(){
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('active', b.dataset.mode===state.mode));
+  document.querySelectorAll('#rateSeg button').forEach(b=>b.classList.toggle('active', parseFloat(b.dataset.rate)===state.rate));
+  document.getElementById('shuffleBtn').classList.toggle('on', state.shuffle);
+  document.getElementById('shuffleBtn').textContent = state.shuffle ? '🔀 สุ่มลำดับข้อ: เปิด' : '🔀 สุ่มลำดับข้อ';
+}
+function toggleShuffle(){ state.shuffle=!state.shuffle; if(state.shuffle) state.blockOrder=shuffledIndices(BLOCKS.length); save(); renderQuestions(); window.scrollTo({top:document.getElementById('test').offsetTop-10,behavior:'smooth'}); }
+function reshuffle(){ if(!state.shuffle){ state.shuffle=true; } state.blockOrder=shuffledIndices(BLOCKS.length); save(); renderQuestions(); window.scrollTo({top:document.getElementById('test').offsetTop-10,behavior:'smooth'}); }
+
 function updateProgress(){
-  const a = answeredCount();
-  const pct = Math.round(a / TOTAL * 100);
-  $('progressBar').style.width = pct + '%';
-  $('progressText').textContent = `ตอบแล้ว ${a}/${TOTAL} (${pct}%)`;
-  $('scoreMini').textContent = state.checked ? `คะแนน ${scoreOf(questions)}/${TOTAL}` : 'ยังไม่ได้ตรวจคะแนน';
-  $('toggleExplBtn').textContent = state.showAll ? 'ซ่อนเฉลย' : 'แสดงเฉลย';
-  renderChips();
+  const answered = Object.keys(state.answers).filter(k=>state.answers[k]).length;
+  const pct = Math.round(answered/questions.length*100);
+  document.getElementById('progressBar').style.width = pct+'%';
+  document.getElementById('progressText').textContent = `ตอบแล้ว ${answered}/${questions.length} (${pct}%)`;
+  if(state.checked){
+    const score = questions.filter(q=>state.answers[q.id]===q.answer).length;
+    document.getElementById('scoreMini').innerHTML = `คะแนน <b>${score}/${questions.length}</b>`;
+  } else { document.getElementById('scoreMini').textContent = 'ยังไม่ได้ตรวจคะแนน'; }
 }
-function toggleAllExplanations(){
-  state.showAll = !state.showAll;
-  save(); renderQuestions();
+
+function gradeTest(){
+  state.checked=true; save();
+  const score = questions.filter(q=>state.answers[q.id]===q.answer).length;
+  const answered = Object.keys(state.answers).filter(k=>state.answers[k]).length;
+  const level = score>=80?'พร้อมดีมาก 🎯':score>=65?'พอใช้ถึงดี แต่ต้องซ่อมจุดอ่อน ✅':score>=50?'ยังเสี่ยง ต้องเร่งซ่อม Grammar + Reading ⚠️':'พื้นฐานยังไม่พอ ต้องติวเข้มทุกวัน 🔥';
+  document.getElementById('resultBox').innerHTML = `<b>คะแนนรวม: ${score}/100</b><br>ตอบแล้ว ${answered}/100 ข้อ · เวลาที่ใช้ ${fmt(state.timerSec)}<br>แปลผล: ${level}`;
+  const parts=[...new Set(questions.map(q=>q.part))];
+  document.getElementById('partScores').innerHTML = parts.map(p=>{
+    const qs = questions.filter(q=>q.part===p);
+    const sc = qs.filter(q=>state.answers[q.id]===q.answer).length;
+    let advice='รักษาระดับและทำ mock เพิ่ม';
+    if(p.includes('Listening') && sc<18) advice='ฟัง BBC/Oxford วันละ 20 นาที + จด keyword';
+    else if(p.includes('Vocabulary') && sc<7) advice='ทำ flashcard B1–B2 วันละ 30 คำ';
+    else if(p.includes('Structure') && sc<14) advice='ซ่อม tense, clause, preposition, connector';
+    else if(p.includes('Conversation') && sc<8) advice='ท่อง functional expressions';
+    else if(p.includes('Reading') && sc<17) advice='ฝึก passage วันละ 2–3 เรื่องแบบจับเวลา';
+    return `<div class="scoreitem"><span>${p}</span><strong>${sc}/${qs.length}</strong><small>${advice}</small></div>`;
+  }).join('');
+  stopTimer();
+  renderQuestions();
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
+
+function toggleAllExplanations(){ state.showAll=!state.showAll; save(); renderQuestions(); }
 function goUnanswered(){
-  const inView = state.filter === 'ALL' ? questions : questions.filter(q => q.part === state.filter);
-  let q = inView.find(x => !state.answers[x.id]);
-  if (!q) {
-    q = questions.find(x => !state.answers[x.id]);
-    if (!q) { toast('ตอบครบ 100 ข้อแล้ว กดตรวจคะแนนได้เลย'); return; }
-    state.filter = 'ALL'; renderQuestions();
-  }
-  const el = $('q' + q.id);
-  if (el) el.scrollIntoView({behavior:'smooth', block:'center'});
+  const q = questions.find(q=>!state.answers[q.id]);
+  if(q){ const el=document.getElementById('q'+q.id); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }
+  else alert('ตอบครบ 100 ข้อแล้วครับ กดตรวจคะแนนได้เลย');
 }
 function resetAll(){
-  if (!confirm('ล้างคำตอบและคะแนนทั้งหมดในเครื่องนี้?')) return;
-  state = { answers:{}, checked:false, showAll:false, filter:state.filter };
-  save(); renderQuestions();
-  $('resultBox').innerHTML = '<p class="empty">กด “ตรวจคะแนน” หลังทำข้อสอบเสร็จ</p>';
+  if(confirm('ล้างคำตอบ คะแนน และเวลาทั้งหมดในเครื่องนี้? (กู้คืนไม่ได้)')){
+    stopTimer();
+    state={ answers:{}, checked:false, showAll:false, mode:state.mode, rate:state.rate, shuffle:false, blockOrder:null, scriptOpen:{}, timerSec:0, timerRunning:false };
+    save(); renderQuestions();
+    document.getElementById('resultBox').innerHTML='กด “ตรวจคะแนน” หลังทำข้อสอบเสร็จ';
+    document.getElementById('partScores').innerHTML='';
+    updateTimerDisplay();
+  }
 }
 
-/* ---------- results ---------- */
-function advice(p, sc){
-  if (p.includes('Listening'))   return sc < 18 ? 'ฟัง BBC หรือ Oxford วันละ 20 นาที และจด keyword' : 'รักษาระดับ และเพิ่ม mock ฟังให้ต่อเนื่อง';
-  if (p.includes('Vocabulary'))  return sc < 7  ? 'ทำ flashcard B1–B2 วันละ 30 คำ' : 'รักษาระดับ และทบทวน collocation';
-  if (p.includes('Structure'))   return sc < 14 ? 'ซ่อม tense, clause, preposition และ connector' : 'รักษาระดับ และทำ error identification เพิ่ม';
-  if (p.includes('Conversation'))return sc < 8  ? 'ท่องประโยค functional expression ให้คล่อง' : 'รักษาระดับ และฝึกบทสนทนาจริง';
-  if (p.includes('Reading'))     return sc < 17 ? 'ฝึก passage วันละ 2–3 เรื่องแบบจับเวลา' : 'รักษาระดับ และฝึก passage ที่ยาวขึ้น';
-  return 'รักษาระดับและทำ mock เพิ่ม';
-}
-function partCard(p){
-  const qs = questions.filter(q => q.part === p);
-  const sc = scoreOf(qs);
-  const pct = Math.round(sc / qs.length * 100);
-  return `<div class="scoreitem">
-    <div class="row"><span class="name">${p}</span><span class="num">${sc}/${qs.length}</span></div>
-    <div class="mini"><i style="width:${pct}%"></i></div>
-    <small>${advice(p, sc)}</small>
-  </div>`;
-}
-function renderResult(){
-  const score = scoreOf(questions);
-  const a = answeredCount();
-  const lv = LEVELS.find(l => score >= l[0]);
-  const weakest = PART_ORDER.map(p => {
-    const qs = questions.filter(q => q.part === p);
-    return { p, pct: scoreOf(qs) / qs.length };
-  }).sort((x, y) => x.pct - y.pct)[0].p;
-  $('resultBox').innerHTML = `
-    <div class="result-hero">
-      <div class="ring" style="--p:${score}"><div><b>${score}</b><small>/ ${TOTAL}</small></div></div>
-      <div>
-        <p class="level">${lv[1]}</p>
-        <p class="meta">ตอบแล้ว ${a}/${TOTAL} ข้อ · ${lv[2]}</p>
-        <p class="meta">ส่วนที่ควรซ่อมก่อน: <b>${weakest}</b></p>
-      </div>
-    </div>
-    <div class="scorebox">${PART_ORDER.map(partCard).join('')}</div>`;
-}
-function gradeTest(){
-  state.checked = true;
-  save();
-  renderResult();
-  renderQuestions();
-  $('result').scrollIntoView({behavior:'smooth'});
-}
+/* ---------- Timer ---------- */
+let timerInt=null;
+function fmt(s){ const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), x=s%60; return (h>0?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'); }
+function updateTimerDisplay(){ document.getElementById('timerBig').textContent=fmt(state.timerSec); document.getElementById('timerMini').textContent='⏱ '+fmt(state.timerSec); document.getElementById('timerToggle').textContent = timerInt?'⏸ หยุดชั่วคราว':'▶ เริ่มจับเวลา'; }
+function tick(){ state.timerSec++; if(state.timerSec%5===0) save(); updateTimerDisplay(); if(state.timerSec===3*3600){ alert('ครบ 3 ชั่วโมงแล้ว — เวลาสอบจริงของ KEPT'); } }
+function startTimer(){ if(timerInt) return; timerInt=setInterval(tick,1000); updateTimerDisplay(); }
+function stopTimer(){ if(timerInt){ clearInterval(timerInt); timerInt=null; } save(); updateTimerDisplay(); }
+function toggleTimer(){ if(timerInt) stopTimer(); else startTimer(); }
+function resetTimer(){ stopTimer(); state.timerSec=0; save(); updateTimerDisplay(); }
 
-/* ---------- init ---------- */
-renderPlan();
-renderResources();
-renderQuestions();
-if (state.checked) renderResult();
+/* ---------- Init ---------- */
+document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+document.querySelectorAll('#rateSeg button').forEach(b=>b.onclick=()=>setRate(b.dataset.rate));
+renderPlan(); renderResources(); renderQuestions(); updateTimerDisplay();
 </script>
 </body>
 </html>
